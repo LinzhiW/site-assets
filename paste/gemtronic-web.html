@@ -1,0 +1,257 @@
+<!-- Gemtronic web article for linzhigettingit.com (Squarespace code block).
+     Sources: Gemtronic sprint/Gemtronic Pre Thesis/Gemtronic_Proposal_Draft.html (Dec 2026),
+     gemtronic workshop/Gemtronic_Methods_Report, existing gemtronic-post.html.
+     Images: ./gemtronic/ — tools/make_gemtronic_post.py swaps https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/ for the jsDelivr URL. -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.blog-item-top-wrapper{display:none!important}
+.gmw{--ink:#000;--paper:#fff;--mist:#f3f3f1;--line:#e2e1dd;--muted:#62625f;--ember:#f2642a;box-sizing:border-box;color:var(--ink);background:var(--paper);font:400 17px/1.6 'Inter Tight',system-ui,sans-serif;max-width:1080px;margin:0 auto}
+.gmw *{box-sizing:border-box}
+.gmw h2,.gmw h3,.gmw p,.gmw figure,.gmw ol,.gmw ul{margin:0;padding:0}
+.gmw h2{font:800 clamp(30px,4.6vw,52px)/1.04 Montserrat,sans-serif!important;letter-spacing:-.03em;color:var(--ink)!important}
+.gmw h3{font:700 clamp(22px,2.6vw,30px)/1.15 Montserrat,sans-serif!important;letter-spacing:-.02em;color:var(--ink)!important;max-width:30ch}
+.gmw p{max-width:62ch}
+.gmw img{display:block;max-width:100%;height:auto}
+.gmw a{color:inherit}
+.gmw .sec{padding:clamp(40px,6vw,76px) clamp(20px,4vw,48px);border-top:1px solid var(--line)}
+.gmw .sec>*+*{margin-top:18px}
+.gmw .lead{font-size:clamp(18px,1.9vw,21px);line-height:1.5}
+.gmw .muted{color:var(--muted)}
+.gmw .cap{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:10px}
+.gmw .grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);align-items:start}
+.gmw .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gmw .grid3 img{width:100%;aspect-ratio:3/4;object-fit:cover}
+
+/* hero */
+.gmw .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;background:var(--ink);color:#fff}
+.gmw .hero-text{padding:clamp(28px,4.5vw,56px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
+.gmw .hero-name{font:800 clamp(44px,8.4vw,104px)/.9 Montserrat,sans-serif;letter-spacing:-.045em;color:#fff}
+.gmw .hero-line{font:700 clamp(21px,2.4vw,28px)/1.2 Montserrat,sans-serif;letter-spacing:-.015em;color:var(--ember);max-width:18ch}
+.gmw .hero p{color:#d9d9d6}
+.gmw .hero-img{min-height:420px;background:#222 url('https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/hand.webp') center 40%/cover no-repeat}
+.gmw .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.gmw .facts span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;font-size:13.5px;color:#eee}
+
+/* research questions */
+.gmw .rq{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.gmw .rq div{padding:18px 18px 4px 0}
+.gmw .rq div+div{padding-left:18px;border-left:1px solid var(--line)}
+.gmw .rq b{display:block;font:700 15px/1.3 Montserrat,sans-serif;color:var(--ember);margin-bottom:8px}
+
+/* the gems: eight screens */
+.gmw .gems{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,30px) clamp(12px,2vw,24px);margin-top:28px}
+.gmw .gem{text-align:left}
+.gmw .gem img{width:100%;max-width:150px;aspect-ratio:1;border-radius:50%;background:#000;box-shadow:0 0 0 6px var(--mist),0 0 0 7px var(--line)}
+.gmw .gem b{display:block;font:700 15.5px/1.3 Montserrat,sans-serif;margin-top:16px}
+.gmw .gem span{display:block;font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:4px}
+
+/* spec + role */
+.gmw .spec{list-style:none}
+.gmw .spec li{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
+.gmw .spec li:last-child{border-bottom:1px solid var(--line)}
+.gmw .spec em{font-style:normal;color:var(--muted)}
+.gmw .role{background:var(--mist);padding:20px 22px;border-radius:4px}
+.gmw .role b{font-family:Montserrat,sans-serif}
+
+/* research timeline */
+.gmw .steps{list-style:none;counter-reset:s;margin-top:26px}
+.gmw .steps li{counter-increment:s;display:grid;grid-template-columns:118px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.gmw .steps li:before{content:attr(data-when);font:700 14px/1.4 Montserrat,sans-serif;color:var(--muted)}
+.gmw .steps b{font:700 18px/1.3 Montserrat,sans-serif;display:block;margin-bottom:4px}
+
+.gmw .ws{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px;counter-reset:w}
+.gmw .ws img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.gmw .ws figcaption{font-size:14px;line-height:1.45;color:var(--muted);margin-top:10px}
+.gmw .ws b{display:block;font:700 16px/1.3 Montserrat,sans-serif;color:var(--ink);margin-bottom:3px}
+.gmw .ws i{font-style:normal;color:var(--ember);font-weight:600;margin-left:4px}
+@media (max-width:760px){.gmw .ws{grid-template-columns:1fr 1fr}}
+/* vote chart */
+.gmw .votes{margin-top:22px;max-width:720px}
+.gmw .vrow{display:grid;grid-template-columns:minmax(170px,1.3fr) 2fr 34px;gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.gmw .vbar{height:14px;background:var(--mist);position:relative}
+.gmw .vbar i{position:absolute;inset:0 auto 0 0;background:#bdbcb7}
+.gmw .vrow.mine .vbar i{background:var(--ember)}
+.gmw .vrow.mine{font-weight:600}
+.gmw .vrow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.gmw .key{display:flex;gap:18px;font-size:13.5px;color:var(--muted);margin-top:10px}
+.gmw .key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+
+/* findings */
+.gmw .find{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.gmw .find div{border-top:3px solid var(--ink);padding-top:14px}
+.gmw .find b{display:block;font:700 18px/1.25 Montserrat,sans-serif;margin-bottom:8px}
+.gmw .find p{font-size:15.5px;color:#2a2a28}
+.gmw blockquote{margin:22px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--ember);font:500 clamp(18px,2vw,22px)/1.4 Montserrat,sans-serif;max-width:40ch}
+.gmw blockquote cite{display:block;font:400 14px/1.4 'Inter Tight',sans-serif;color:var(--muted);margin-top:8px;font-style:normal}
+
+/* change */
+.gmw .shift{list-style:none;margin-top:20px}
+.gmw .shift li{display:grid;grid-template-columns:1fr 28px 1fr;gap:10px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);font-size:16.5px}
+.gmw .shift s{color:var(--muted);text-decoration-thickness:1px}
+.gmw .shift u{text-decoration:none;color:var(--ember);font-weight:700;text-align:center}
+
+/* next */
+.gmw .next{background:var(--ink);color:#fff}
+.gmw .next h3,.gmw .next h2{color:#fff!important}
+.gmw .next p,.gmw .next li{color:#d9d9d6}
+.gmw .phase{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.gmw .phase div{border:1px solid #3a3a38;padding:18px 20px}
+.gmw .phase b{display:block;font:700 18px/1.3 Montserrat,sans-serif;color:#fff;margin-bottom:6px}
+.gmw .next a{color:var(--ember)}
+
+@media (max-width:760px){
+ .gmw .hero,.gmw .grid2,.gmw .phase{grid-template-columns:1fr}
+ .gmw .hero-img{min-height:360px;order:-1}
+ .gmw .rq,.gmw .find,.gmw .grid3{grid-template-columns:1fr}
+ .gmw .rq div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+ .gmw .gems{grid-template-columns:repeat(2,1fr)}
+ .gmw .steps li,.gmw .spec li{grid-template-columns:1fr;gap:4px}
+ .gmw .vrow{grid-template-columns:1fr 1fr 30px}
+}
+</style>
+
+<article class="gmw">
+
+<header class="hero">
+  <div class="hero-text">
+    <div class="hero-name">Gemtronic</div>
+    <div class="hero-line">A ring whose stone is a round screen.</div>
+    <p>I designed and built Gemtronic as jewelry first. Then I used it to ask a research question: what makes technology worth wearing every day?</p>
+    <div class="facts"><span>Wearable prototype</span><span>Research through design</span><span>Pre-thesis, NYU IDM, Fall 2026</span></div>
+  </div>
+  <div class="hero-img" role="img" aria-label="Gemtronic worn on a hand, its round screen showing a gem face"></div>
+</header>
+
+<section class="sec">
+  <h3>People wear a ring for years. They put a smartwatch away in months.</h3>
+  <p class="lead">Wearables keep adding features, but they are not getting easier to live with. A repeat survey of activity-tracker users found more discomfort and more dissatisfaction than seven years earlier. A ring does nothing practical, and people still keep it on.</p>
+  <p>Watches show the same thing. Everyone carries a phone that tells the time more easily, and people still wear a watch. What keeps it on the wrist is not the time it tells.</p>
+  <p>Most wearable research studies devices whose value is health data. Much less is known about wearables whose value is how they look, what they mean, or how fun they are. Few studies take a working piece of smart jewelry into daily life. So I asked three questions.</p>
+  <div class="rq">
+    <div><b>RQ1</b>What keeps an object on the body, and what makes people take it off?</div>
+    <div><b>RQ2</b>Which features, practical or playful, are worth what they cost the wearer?</div>
+    <div><b>RQ3</b>How can technology-enabled jewelry act as an extension of traditional self-expression?</div>
+  </div>
+</section>
+
+<section class="sec">
+  <h3>Research through design: I started from a ring I could hold</h3>
+  <p class="lead">My starting point was a hypothesis about form: if the screen takes the place of the gemstone, a wearable might be worn the way jewelry is. I built that ring first, as an object to think with rather than a product to validate.</p>
+  <p>Gemtronic is a smart ring that turns a tiny round LCD screen into a new kind of gem. It is meant to be read two ways at once: as avant-garde jewelry, and as a piece of electronics that fits real function into extremely tight space.</p>
+  <p>Inside the ring is an ESP32-C3 with a motion sensor and a microphone, driving an 18&nbsp;mm round display. That is enough for gesture controls, mini-games, a digital pet that grows when you walk, and Bluetooth pairing with your phone.</p>
+  <div style="position:relative;width:100%;aspect-ratio:16/10;max-height:640px;background:#000;overflow:hidden;margin-top:24px">
+    <iframe src="https://aspirium.co/" title="Gemtronic by ASPIRIUM, live 3D ring" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+  </div>
+  <p class="cap">Live render from <a href="https://aspirium.co" target="_blank" rel="noopener">aspirium.co</a>. Drag the ring to turn it.</p>
+</section>
+
+<section class="sec">
+  <h3>Version 1: the features I imagined</h3>
+  <p>Each feature below was a guess about what someone might want from a ring like this. Giving people a real ring, instead of an abstract idea, let them react to it. The research that follows tested these guesses, and changed some of them.</p>
+  <div class="gems">
+    <div class="gem"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/screen-gem.webp" alt="Gem face on the ring screen" loading="lazy"><b>Screen saver</b><span>Digital ruby, emerald and amber drawn from real rings, and dragon and cat eyes that follow your hand.</span></div>
+    <div class="gem"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/screen-clock.webp" alt="Clock screen" loading="lazy"><b>Clock</b><span>Time, date and the day's weather, set over Wi-Fi while it charges.</span></div>
+    <div class="gem"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/screen-gesture.webp" alt="Gesture menu screen" loading="lazy"><b>Gesture control</b><span>Flick or press. Tip the ring to move through the menus and flick it in the air to pick, or use its two buttons.</span></div>
+    <div class="gem"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/screen-tilt.webp" alt="Tilt game screen" loading="lazy"><b>Tilt to steer</b><span>Roll your finger and the pet moves; the motion sensor is the controller. It is how you play Starship.</span></div>
+    <div class="gem"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/screen-pet.webp" alt="Blind-box pet screen" loading="lazy"><b>Blind-box pet</b><span>One of five companions hatches from the egg, then changes form three more times.</span></div>
+    <div class="gem"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/screen-walk.webp" alt="Step counter screen" loading="lazy"><b>Walk to grow</b><span>Steps feed it. With an ordinary day's walking it hatches in four or five days.</span></div>
+    <div class="gem"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/screen-rhythm.webp" alt="Rhythm mode screen" loading="lazy"><b>Sound-visual interaction</b><span>Play music near it and the stars on the screen strike with the beat.</span></div>
+    <div class="gem"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/screen-bluetooth.webp" alt="Bluetooth pairing screen" loading="lazy"><b>Bluetooth</b><span>Pairs with your phone from its own Bluetooth settings, no app needed. Phone notifications are next.</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h3>How it is built</h3>
+  <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/overview.webp" alt="Gemtronic overview: the ring with labels for the display, buttons, processor and battery, beside four screens" loading="lazy"></figure>
+  <div class="grid2">
+    <ul class="spec">
+      <li><em>Processor</em>ESP32-C3 with Wi-Fi and Bluetooth</li>
+      <li><em>Screen</em>0.71-inch round, 160 × 160 pixels, under an 18&nbsp;mm dome</li>
+      <li><em>Sensing</em>6-axis motion sensor, microphone, two buttons</li>
+      <li><em>Feedback</em>Vibration motor</li>
+      <li><em>Power</em>90&nbsp;mAh battery</li>
+      <li><em>Shell</em>3D-modeled, replaceable</li>
+    </ul>
+    <div class="role">
+      <p><b>My role.</b> I designed the ring, its screens and its interactions. I built and tested the first working version on a breadboard and did the embedded development. To shrink it to ring size, I worked with a hardware engineer on the circuit board, and took part in debugging and revising it. I also ran all of the research below.</p>
+      <p class="cap">For the research I can load reduced versions of the firmware. This is what lets me separate wearing the ring from using its features.</p>
+    </div>
+  </div>
+
+</section>
+
+</article>
+<!-- ===== SPLIT =====
+     Block A ends here. In Squarespace: keep the two existing video blocks right below block A,
+     then paste everything after this comment into a second code block (block B). -->
+<article class="gmw">
+
+<section class="sec" style="border-top:0">
+  <p>Every screen and animation is drawn by one renderer, shared between the firmware and a desktop preview. The preview shows the exact 160&nbsp;×&nbsp;160 frame the ring will show, pixel for pixel, so a design can be judged on a laptop before it is flashed.</p>
+  <p>Memory is the tightest constraint. The frame lives in an 8-bit indexed buffer of 25,600 bytes, converted to full colour one row at a time on its way to the panel, instead of a full-colour frame twice that size.</p>
+  <p>The first board puts the processor, screen, battery and charging on a single piece, to get a small batch of working test rings into hands quickly. A version with a display module that detaches from interchangeable ring shells is planned for the next board.</p>
+</section>
+
+<section class="sec">
+  <h3>One semester of research, before any new feature</h3>
+  <p>From September to November 2026 I talked to experts, let strangers try the ring, and ran a design workshop. Each method is tied to one of the three questions.</p>
+  <ol class="steps">
+    <li data-when="Sep – Oct"><div><b>Three expert conversations</b>Prof. Pip Mothersill, a design researcher who led UX research on wearable devices at Meta, including the wear studies behind the Meta Neural Band, the wristband that controls Meta Ray-Ban Display. Prof. Kit McDermott, an artist whose practice centers on wearable technology. Prof. Carla Gannis, an artist working across digital and physical media. Each conversation was transcribed and coded.</div></li>
+    <li data-when="Oct"><div><b>About 40 try-ons at a hackathon</b>At Tripothon during SF Tech Week, visitors put the ring on and told me what they wanted from it. I treat these notes as weak evidence, because they were written down afterwards.</div></li>
+    <li data-when="Oct 30"><div><b>A 90-minute design workshop</b>Twelve IDM graduate students took part; seven stayed from the second activity on. The workshop had four parts, each tied to a research question.</div></li>
+  </ol>
+  <div class="ws">
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/ws-reflect.webp" alt="Participants writing reflection cards" loading="lazy"><figcaption><b>Reflect</b>Write about something you have worn for years, and something you stopped wearing. <i>RQ1</i></figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/ws-explore.webp" alt="Participants raising Yes and No paddles" loading="lazy"><figcaption><b>Explore</b>Write wishes for the ring, then everyone votes Yes or No on each one at the same time. <i>RQ2</i></figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/ws-imagine.webp" alt="Participants placing sticky notes on an idea wall" loading="lazy"><figcaption><b>Imagine</b>An open idea wall: 11 wearable ideas, only 4 of them rings. Dot votes chose four for group concepts. <i>RQ3</i></figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/ws-present.webp" alt="A group presenting its concept at a whiteboard" loading="lazy"><figcaption><b>Present and respond</b>Each group critiques another: when would you wear it, and what would make you take it off? <i>RQ1</i></figcaption></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <h3>The blind vote: playful features scored as high as practical ones</h3>
+  <p>Participants wrote wishes in one form: "When I'm ___, I wish this ring could ___, so that I could ___." I mixed my own three planned features in among them, without saying which were mine. Everyone voted at the same time with paddles. Only after the vote did I reveal my features and show the ring. This keeps people from being polite to the designer.</p>
+  <div class="grid2" style="grid-template-columns:1.6fr 1fr;align-items:center">
+  <div>
+  <div class="votes" role="img" aria-label="Yes votes out of 7 for each wish">
+    <div class="vrow mine"><span>A pet that runs with you</span><div class="vbar"><i style="width:100%"></i></div><em>7</em></div>
+    <div class="vrow mine"><span>Light and sound to show off</span><div class="vbar"><i style="width:100%"></i></div><em>7</em></div>
+    <div class="vrow"><span>Remind me at my stop</span><div class="vbar"><i style="width:100%"></i></div><em>7</em></div>
+    <div class="vrow"><span>Tell me I left my phone</span><div class="vbar"><i style="width:100%"></i></div><em>7</em></div>
+    <div class="vrow mine"><span>A tilt mini game</span><div class="vbar"><i style="width:71.4%"></i></div><em>5</em></div>
+  </div>
+  <div class="key"><span><i style="background:var(--ember)"></i>My planned features</span><span><i style="background:#bdbcb7"></i>Participants' top wishes</span></div>
+  <p class="cap">Yes votes out of 7. Counts, not percentages, because the group is small.</p>
+  </div>
+  <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/ws-wishes.webp" alt="Wish statements on sticky notes, with the number of Yes votes circled" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover"><figcaption class="cap">The wish statements, with Yes votes circled on each note.</figcaption></figure>
+  </div>
+  <div class="find">
+    <div><b>Play is a real reason</b><p>Six of the seven participant-written wishes were practical. Yet my playful features tied with the best of them.</p></div>
+    <div><b>Paper undersells new things</b><p>The mini game got 5 of 7 on paper, then the strongest reaction once people held the ring and played it.</p></div>
+    <div><b>Reminders, not a feed</b><p>People asked for reminders tied to a moment, like reaching a stop, not a stream of phone messages.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h3>So I removed phone notifications</h3>
+  <p>Version 1 planned phone notifications next. On a ring they compete with the phone, which shows the same message on a bigger screen. Prof. Mothersill said her own smartwatch failed because she did not want its main function, which was notifications. At the hackathon, people cared more about playing with the ring together than about messages.</p>
+  <blockquote>A bright screen "is what distinguishes your piece from other pieces."<cite>Prof. Kit McDermott, conversation, Oct 6</cite></blockquote>
+  <ul class="shift">
+    <li><s>Which single feature keeps people wearing it?</s><u>to</u><span>What does wearing it ask of the person?</span></li>
+    <li><s>Notifications and tracking</s><u>to</u><span>Expression, a companion, a few well-timed reminders</span></li>
+    <li><s>Add more features</s><u>to</u><span>A smaller, clearer core for the next version</span></li>
+  </ul>
+</section>
+
+<section class="sec next">
+  <h3>Next: does the ring stay on even when nobody uses it?</h3>
+  <p>Long-term smartwatch users interact less over time, and jewelry asks for almost no interaction at all. In spring 2027, 5 to 8 people will wear Gemtronic in two phases of at least three days each. They log every time they take it off or put it back on, and why.</p>
+  <div class="phase">
+    <div><b>Phase A: just jewelry</b>The screen shows only gem faces and the clock. No interaction.</div>
+    <div><b>Phase B: jewelry you can use</b>The display and a few chosen interactions are switched on.</div>
+  </div>
+  <p>Exit interviews ask whether they would miss it, and what it means to them. Focused tests then try one feature at a time. The work ends in my thesis exhibition in May 2027.</p>
+  <p class="cap" style="color:#a9a9a5">Gemtronic is also the first product of Aspirium, the fashion technology brand I am building. <a href="https://aspirium.co" target="_blank" rel="noopener">Visit aspirium.co</a> for pre-orders and development updates.</p>
+</section>
+
+</article>

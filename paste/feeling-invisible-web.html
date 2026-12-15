@@ -1,0 +1,175 @@
+<!-- Feeling Invisible web article for linzhigettingit.com (Squarespace code block).
+     Source: the four poster images already on the live page (Cover, investigate, game design, evaluation).
+     Images: ./feeling-invisible/ — swap https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/feeling-invisible/ for the jsDelivr URL before pasting. -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.blog-item-top-wrapper{display:none!important}
+.fiw{--ink:#1b1a17;--paper:#fff;--mist:#f4f3f0;--line:#e4e2dc;--muted:#64625d;--ochre:#b5762c;box-sizing:border-box;color:var(--ink);background:var(--paper);font:400 17px/1.6 'Inter Tight',system-ui,sans-serif;max-width:1080px;margin:0 auto}
+.fiw *{box-sizing:border-box}
+.fiw h3,.fiw p,.fiw figure,.fiw ol,.fiw ul{margin:0;padding:0}
+.fiw h3{font:700 clamp(22px,2.6vw,30px)/1.15 Montserrat,sans-serif!important;letter-spacing:-.02em;color:var(--ink)!important;max-width:32ch}
+.fiw p{max-width:62ch}
+.fiw img{display:block;max-width:100%;height:auto}
+.fiw a{color:inherit}
+.fiw .sec{padding:clamp(40px,6vw,76px) clamp(20px,4vw,48px);border-top:1px solid var(--line)}
+.fiw .sec>*+*{margin-top:18px}
+.fiw .lead{font-size:clamp(18px,1.9vw,21px);line-height:1.5}
+.fiw .cap{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:10px}
+.fiw .grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);align-items:center}
+
+.fiw .hero{display:grid;grid-template-columns:1.1fr .9fr;background:var(--ink);color:#fff}
+.fiw .hero-text{padding:clamp(28px,4.5vw,56px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
+.fiw .hero-name{font:800 clamp(42px,7.4vw,92px)/.92 Montserrat,sans-serif;letter-spacing:-.04em}
+.fiw .hero-line{font:700 clamp(20px,2.3vw,27px)/1.22 Montserrat,sans-serif;color:#e0a65c;max-width:24ch}
+.fiw .hero p{color:#d8d6d0}
+.fiw .hero-img{min-height:440px;background:#333 url('https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/feeling-invisible/hero.webp') center 30%/cover no-repeat}
+.fiw .facts{display:flex;flex-wrap:wrap;gap:8px}
+.fiw .facts span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;font-size:13.5px;color:#eee}
+.fiw .facts span.pub{background:#e0a65c;border-color:#e0a65c;color:var(--ink);font-weight:600}
+
+.fiw blockquote{margin:0;padding:2px 0 2px 18px;border-left:3px solid var(--ochre);font:600 clamp(20px,2.4vw,27px)/1.3 Montserrat,sans-serif;max-width:30ch}
+.fiw blockquote cite{display:block;font:400 14px/1.4 'Inter Tight',sans-serif;color:var(--muted);margin-top:8px;font-style:normal}
+.fiw .rq{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.fiw .rq div{padding:18px 18px 4px 0}
+.fiw .rq div+div{padding-left:18px;border-left:1px solid var(--line)}
+.fiw .rq b{display:block;font:700 15px/1.3 Montserrat,sans-serif;color:var(--ochre);margin-bottom:8px}
+
+.fiw .method{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:m;margin-top:24px}
+.fiw .method li{counter-increment:m;padding:16px 16px 0 0;border-top:2px solid var(--ink)}
+.fiw .method li+li{padding-left:16px}
+.fiw .method li:before{content:counter(m);display:block;font:800 30px/1 Montserrat,sans-serif;color:var(--ochre);margin-bottom:10px}
+.fiw .method b{display:block;font:700 17px/1.3 Montserrat,sans-serif;margin-bottom:4px}
+.fiw .method span{font-size:14.5px;color:var(--muted);line-height:1.45;display:block}
+
+.fiw .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.fiw .cols3 div{border-top:3px solid var(--ink);padding-top:14px}
+.fiw .cols3 b{display:block;font:700 18px/1.25 Montserrat,sans-serif;margin-bottom:8px}
+.fiw .cols3 p{font-size:15.5px;color:#2b2a27}
+.fiw .cols3 p+p{margin-top:8px}
+
+.fiw .points{list-style:none}
+.fiw .points li{padding:13px 0;border-top:1px solid var(--line);font-size:15.5px}
+.fiw .points li:last-child{border-bottom:1px solid var(--line)}
+.fiw .points b{font-family:Montserrat,sans-serif;font-weight:700}
+
+.fiw .stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:8px}
+.fiw .stats div{min-width:120px}
+.fiw .stats b{display:block;font:800 clamp(34px,4vw,46px)/1 Montserrat,sans-serif;color:var(--ink)}
+.fiw .stats span{font-size:14px;color:var(--muted)}
+
+.fiw .team{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.fiw .team div{background:var(--mist);padding:16px 18px;font-size:14.5px;color:var(--muted);line-height:1.5}
+.fiw .team div.me{background:var(--ink);color:#d8d6d0}
+.fiw .team b{display:block;font:700 16px/1.3 Montserrat,sans-serif;color:var(--ink);margin-bottom:6px}
+.fiw .team div.me b{color:#fff}
+
+@media (max-width:760px){
+ .fiw .hero,.fiw .grid2,.fiw .rq{grid-template-columns:1fr}
+ .fiw .hero-img{min-height:340px;order:-1}
+ .fiw .rq div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+ .fiw .method,.fiw .team{grid-template-columns:1fr 1fr}
+ .fiw .method li+li{padding-left:0}.fiw .method li:nth-child(even){padding-left:16px}
+ .fiw .cols3{grid-template-columns:1fr}
+}
+.fiw .paper{font-size:14.5px;margin-top:14px;max-width:60ch}
+.fiw .paper a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+</style>
+
+<article class="fiw">
+
+<header class="hero">
+  <div class="hero-text">
+    <div class="hero-name">Feeling Invisible</div>
+    <div class="hero-line">A VRChat game where characters built from real interviews tell their own stories of homelessness.</div>
+    <p>Three NPCs (non-player characters) are based on people we interviewed on the street. A large language model lets players talk with them freely, instead of following a script.</p>
+    <div class="facts"><span class="pub">ACM GoodIT 2025</span><span>Chinese CHI 2024 Art Exhibition</span><span>Co-first author</span><span>City University of Hong Kong, May – Sept 2024</span></div>
+    <p class="paper">Paper: <a href="https://doi.org/10.1145/3748699.3749822" target="_blank" rel="noopener">Designing for the Invisible: Raising Awareness for the Experience of the Homeless in an LLM-based Serious Game</a></p>
+  </div>
+  <div class="hero-img" role="img" aria-label="An NPC sitting on a bench in the VR game, beside a sign that reads Need Help"></div>
+</header>
+
+<section class="sec">
+  <blockquote>"In this country, a middle-class person could become homeless in a second!"<cite>Rita, shelter manager</cite></blockquote>
+  <p class="lead">I once saw police officers force a homeless man off a train. He was asleep. They put on purple latex gloves, woke him, and made him leave. Hardly anyone seemed to care where he would go.</p>
+  <p>People avoid, fear and neglect homeless people, yet live alongside them every day. Media tends to show crime or drug use rather than the causes behind homelessness, which deepens the distance. We wanted to bring players closer by letting them hear real stories in a virtual space, and to test whether a language model can carry those stories without turning them into stereotypes.</p>
+  <div class="rq">
+    <div><b>RQ1</b>How can LLMs represent the voices of homeless individuals authentically in an immersive environment?</div>
+    <div><b>RQ2</b>How do player interactions with LLM-driven characters affect their empathy and understanding of homelessness?</div>
+  </div>
+</section>
+
+<section class="sec">
+  <h3>From the street to the game, in four steps</h3>
+  <ol class="method">
+    <li><b>Interviews</b><span>Talk with homeless people about how they got there and how they get by.</span></li>
+    <li><b>Game design</b><span>Turn three of their stories into characters and places in VRChat.</span></li>
+    <li><b>Prompt engineering</b><span>Give each character a voice built from its interview, and test it for bias.</span></li>
+    <li><b>User study</b><span>Measure how players' understanding and empathy change.</span></li>
+  </ol>
+</section>
+
+<section class="sec">
+  <h3>We listened first: 15 interviews on the street</h3>
+  <p>We ran semi-structured interviews with 15 homeless people about the causes of homelessness, support systems and daily challenges. Because of communication difficulties and mental-health considerations, 8 interviews were valid for detailed analysis. Participants varied widely in age, ethnicity and how long they had been homeless. We coded the transcripts to find common themes.</p>
+  <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/feeling-invisible/interviews.webp" alt="Researchers sitting on the pavement interviewing homeless participants, faces blurred" loading="lazy"><figcaption class="cap">Contextual interviews. Faces are blurred to protect participants.</figcaption></figure>
+  <div class="cols3">
+    <div><b>Causes</b><p>Family breakdown, domestic violence, crime, economic instability, and rejection of LGBTQ+ people.</p><p>One participant fled domestic violence with nothing. LGBTQ+ participants left hostile homes.</p></div>
+    <div><b>Support systems</b><p>Many relied on shelters and programs like SNAP, but hit barriers such as ID requirements and little information.</p><p>Help came mostly by word of mouth. Complex processes made many give up.</p></div>
+    <div><b>Hidden challenges</b><p>Shelter admission rules, safety, and mixed populations that felt unsafe for women and young people.</p><p>Public apathy deepened isolation. One participant called it "feeling invisible."</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h3>Three characters, each from a real person</h3>
+  <p>Players enter a VRChat world with a shelter, a quiet park and an underpass. They meet three NPCs, each modeled on an interviewee. An elderly man in the shelter explains how medical bills cost him his home. A young woman in the park fled domestic violence. Players can ask about their day, offer comfort, or simply listen, and the story unfolds from what they choose.</p>
+  <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/feeling-invisible/journey.webp" alt="Player journey: enter the world, explore the map, find an NPC, talk, hear the backstory, reflect" loading="lazy"><figcaption class="cap">The player's path through the game, from entering the world to reflecting on their own views of homelessness.</figcaption></figure>
+  <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/feeling-invisible/scenario.webp" alt="The shelter and park, photographed, 3D-scanned, modeled in Blender and imported into Unity" loading="lazy"><figcaption class="cap">Places were rebuilt from real ones: photographed, 3D-scanned, modeled in Blender and assembled in Unity. NPC appearances were modeled from photos of the interviewees.</figcaption></figure>
+</section>
+
+<section class="sec">
+  <h3>How the characters talk</h3>
+  <div class="grid2" style="align-items:start">
+    <ul class="points">
+      <li><b>Interview-based prompts.</b> A rule-constrained prompt pipeline, grounded in our own interview dataset, gives each character the real backstory and challenges of the people we interviewed.</li>
+      <li><b>Dynamic interactions.</b> GPT-4o generates unscripted replies that adapt to what the player says.</li>
+      <li><b>Authenticity and empathy.</b> Characters respond to themes like safety and trust the way participants described them.</li>
+      <li><b>Bias mitigation.</b> I refined the system instructions over several rounds so they avoid stereotypes and keep the characters different from each other.</li>
+    </ul>
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/feeling-invisible/pipeline.webp" alt="Dialogue flow: player input, GPT-4o response from the character prompt, decision to continue or refer to another NPC" loading="lazy"><figcaption class="cap">Dialogue flow. A character can also point the player to another NPC, which links the three stories.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <h3>After playing, people understood more and felt more</h3>
+  <div class="stats">
+    <div><b>20</b><span>players</span></div>
+    <div><b>3</b><span>measures, before and after</span></div>
+  </div>
+  <p>Each player filled in a survey before playing, explored the game while we observed and logged their dialogue, then answered the same survey and a short interview. The survey covered understanding of homelessness, empathy, and belief in support institutions.</p>
+  <div class="grid2">
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/feeling-invisible/playtest.webp" alt="Playtest setup and screenshots of players exploring the VR world" loading="lazy"><figcaption class="cap">The test setup and players exploring the world.</figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/feeling-invisible/chart.webp" alt="Box plots of understanding, empathy and belief, each higher after playing" loading="lazy"><figcaption class="cap">Self-reported understanding, empathy and belief, before and after playing. All three rose; the change was significant.</figcaption></figure>
+  </div>
+  <div class="cols3">
+    <div><b>Empathy grew</b><p>Players reported more empathy for homeless people, and often linked the NPCs' stories to their own lives.</p></div>
+    <div><b>Players went deep</b><p>They used empathetic language and role-play, sometimes taking on a persona to talk with the characters.</p></div>
+    <div><b>Stories mattered most</b><p>The characters' backstories, more than their style of speaking, shaped how players felt.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h3>What a language model cannot do</h3>
+  <p>The characters speak from real interview data, but they cannot fully represent how real people talk and behave. Data bias and the risk of reinforcing stereotypes remain. We see LLM characters as a way to bring people closer to these stories, not a replacement for the people who lived them.</p>
+</section>
+
+<section class="sec">
+  <h3>Team</h3>
+  <div class="team">
+    <div><b>Prof. Ray LC</b>PI, Studio for Narrative Spaces, School of Creative Media, City University of Hong Kong</div>
+    <div class="me"><b>Linzhi Wang (me)</b>Co-first author. Game concept, field interviews, narrative and UX design, prompt pipeline, user testing</div>
+    <div><b>Nianhang Du</b>Engineering, secondary research, server setup, figure modeling, user testing</div>
+    <div><b>Yiran Li</b>Environment modeling, secondary research, virtual experience, data analysis, user testing</div>
+  </div>
+</section>
+
+</article>

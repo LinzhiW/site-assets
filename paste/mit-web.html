@@ -1,0 +1,142 @@
+<!-- /mit page for the MIT Media Lab application (Squarespace page, not in the nav; one code block).
+     Every project link opens in a new tab so this page stays open.
+     Images: ./mit/ — swap IMG/ for the jsDelivr URL before pasting. -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.mitw{--ink:#111;--paper:#fff;--mist:#f4f4f2;--line:#e3e2de;--muted:#62625e;--mark:#3c5bd6;box-sizing:border-box;color:var(--ink);background:var(--paper);font:400 17px/1.6 'Inter Tight',system-ui,sans-serif;max-width:1080px;margin:0 auto}
+.mitw *{box-sizing:border-box}
+.mitw h2,.mitw h3,.mitw p,.mitw ul,.mitw figure{margin:0;padding:0}
+.mitw p{max-width:64ch}
+.mitw a{color:inherit}
+.mitw img{display:block;width:100%;height:auto}
+.mitw .sec{padding:clamp(36px,5vw,64px) clamp(20px,4vw,48px)}
+.mitw .sec+.sec{border-top:1px solid var(--line)}
+.mitw .sec>*+*{margin-top:16px}
+.mitw .label{font:700 15px/1.3 Montserrat,sans-serif;color:var(--muted)}
+
+.mitw .intro h2{font:800 clamp(34px,5.4vw,60px)/1.02 Montserrat,sans-serif!important;letter-spacing:-.035em;color:var(--ink)!important}
+.mitw .intro .thread{font:600 clamp(20px,2.4vw,27px)/1.3 Montserrat,sans-serif;letter-spacing:-.01em;max-width:34ch}
+.mitw .intro .bio{font-size:16.5px;color:#2c2c29}
+.mitw .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.mitw .links a{border:1px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:14.5px;text-decoration:none}
+
+.mitw .guide{list-style:none;margin-top:18px;border-top:2px solid var(--ink)}
+.mitw .guide>li{display:grid;grid-template-columns:230px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.mitw .guide b{font:700 17px/1.3 Montserrat,sans-serif}
+.mitw .guide b span{display:block;font:400 13.5px/1.4 'Inter Tight',sans-serif;color:var(--muted);margin-top:3px}
+
+
+.mitw .opening{font:600 clamp(18px,2vw,22px)/1.35 Montserrat,sans-serif;letter-spacing:-.01em;max-width:44ch}
+.mitw .guide>li p{font-size:15.5px;line-height:1.6}
+.mitw .guide>li p strong{font-weight:700}
+.mitw .cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,32px);margin-top:24px}
+.mitw .card{display:block;text-decoration:none;color:inherit}
+.mitw .card figure{overflow:hidden;background:var(--mist);aspect-ratio:16/9}
+.mitw .card figure img{height:100%;object-fit:cover;object-position:center top}
+.mitw .card h3{font:700 clamp(20px,2.1vw,25px)/1.2 Montserrat,sans-serif!important;letter-spacing:-.015em;color:var(--ink)!important;margin-top:16px}
+.mitw .card .what{font-size:15.5px;color:#2c2c29;margin-top:6px}
+.mitw .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mitw .card .tags span{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--mist);color:var(--ink)}
+.mitw .card .tags span.pub{background:var(--ink);color:#fff}
+.mitw .tags span.lens{background:#fff;color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark)}
+.mitw .card .why{font-size:14.5px;color:var(--muted);margin-top:10px;border-left:2px solid var(--mark);padding-left:10px}
+.mitw .card:hover h3,.mitw .card:focus-visible h3{text-decoration:underline;text-underline-offset:4px}
+.mitw .card:focus-visible{outline:2px solid var(--mark);outline-offset:6px}
+
+.mitw .second{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:start;background:var(--mist);padding:22px 24px;margin-top:20px;text-decoration:none;color:inherit}
+.mitw .second h3{font:700 21px/1.25 Montserrat,sans-serif!important;color:var(--ink)!important}
+.mitw .second p{font-size:15.5px}
+.mitw .second .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mitw .second .tags span{font-size:12.5px;padding:3px 9px;border-radius:999px;background:#fff;color:var(--ink)}
+
+.mitw .others{list-style:none;margin-top:14px}
+.mitw .others li{display:grid;grid-template-columns:240px 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.mitw .others a{font-weight:600}
+.mitw .others span{color:var(--muted)}
+
+@media (max-width:760px){
+ .mitw .cards,.mitw .second{grid-template-columns:1fr}
+ .mitw .guide>li,.mitw .others li{grid-template-columns:1fr;gap:4px}
+}
+</style>
+
+<article class="mitw">
+
+<section class="sec intro">
+  <h2>Linzhi Wang</h2>
+  <p class="thread">I design technology that people wear and live with, and I study what makes it worth keeping.</p>
+  <p class="bio">I trained in fashion design at FIT, and I am now in the Integrated Design &amp; Media master's program at NYU. I build working prototypes, from embedded hardware to vision models and LLM characters, and then take them to people to learn how they are actually lived with.</p>
+  <div class="links"><a href="/about-me" target="_blank" rel="noopener">About and CV</a><a href="/projects" target="_blank" rel="noopener">All projects</a></div>
+</section>
+
+<section class="sec">
+  <p class="label">Research groups</p>
+  <p class="opening">My research focuses on cognitive augmentation through AI, spatial computing and wearable technology, starting from the body and the everyday objects people already live with.</p>
+  <ul class="guide">
+    <li><b>Tangible Media<span>Prof. Hiroshi Ishii</span></b><div><p>I use <strong>physical form</strong> as a way into how people live with technology. Through a ring that wears its screen as a gem, I investigate technology adoption, device fatigue, long-term wearability, and the <strong>emotional and social expression</strong> people attach to jewelry. I bring the same approach to a wardrobe and a pair of glasses, objects people already reach for every day. The same question extends to <strong>how people meet each other</strong>: in a VRChat world, LLM-driven characters built from real interviews let players encounter lives they would otherwise never hear.</p></div></li>
+    <li><b>Responsive Environments<span>Prof. Joseph A. Paradiso</span></b><div><p>I build systems that use <strong>sensing and context</strong> to understand what is happening around a person and <strong>respond at the right moment</strong>. Glasses read objects and hand movements so an LLM knows when to offer the next small step; a ring turns motion and sound on the body into gesture and play; a wardrobe screen reads garments with a vision model. In VRChat, we rebuilt real shelters and parks so that the place itself, not just the dialogue, <strong>mediates how players perceive</strong> the people they meet.</p></div></li>
+    <li><b>Critical Matter<span>Prof. Behnaz Farahi</span></b><div><p>Trained in fashion design, I start from what it means to <strong>wear something on the body</strong>. I ask <strong>why people take devices off but keep jewelry on</strong>; whether rewarding someone for following an AI's suggested next step helps an adult with ADHD start a task, or quietly takes the decision away from them; and whether LLM-driven NPCs built from interviews can build empathy for homeless people without speaking over them or turning them into stereotypes. I design on-body and AI-assisted systems that leave room for personal expression and <strong>agency</strong>.</p></div></li>
+  </ul>
+</section>
+
+<section class="sec">
+  <p class="label">Selected work</p>
+  <div class="cards">
+    <a class="card" id="gemtronic" href="https://www.linzhigettingit.com/projects/gemtronic-a-smart-ring-that-wears-its-screen-like-a-gem" target="_blank" rel="noopener">
+      <figure><img src="https://images.squarespace-cdn.com/content/v1/69129dce529ed9368b97224c/1792915943317-EW5V7BH8ZE4APVXCQ9VB/gemtronic-cover.png?format=1000w" alt="Gemtronic ring worn on a hand"></figure>
+      <h3>Gemtronic</h3>
+      <p class="what">A smart ring whose stone is a round screen. I built it, then used it to study what keeps a wearable on the body: expert interviews, 40 try-ons and a design workshop with a blind vote.</p>
+      <div class="tags"><span class="pub">1st place, Tripothon physical design track</span><span>Wearable hardware</span><span>Embedded firmware</span><span>Research through design</span><span class="lens">Physical form</span><span class="lens">Body and agency</span></div>
+      <p class="why">A screen worn as jewelry: self-expression, and sensing in a ring-sized space.</p>
+    </a>
+    <a class="card" id="momentum" href="https://www.linzhigettingit.com/projects/Blog%20Post%20Title%20One-3zaa9-zlxng-67tfc-76n6z" target="_blank" rel="noopener">
+      <figure><img src="https://images.squarespace-cdn.com/content/v1/69129dce529ed9368b97224c/1797100901034-G9H3GGX535KOA05FM2RX/Momentum-OS-Cover-v2.png?format=1000w" alt="Momentum OS public exhibit booth"></figure>
+      <h3>Momentum OS</h3>
+      <p class="what">A smart-glasses system that helps adults with ADHD start tasks. Everyday objects trigger one small step at a time. Built from a 124-person survey and a 40-person co-design workshop, tested at a public exhibit.</p>
+      <div class="tags"><span>Smart glasses</span><span>Computer vision + LLM</span><span>ADHD</span><span class="lens">Sensing and context</span><span class="lens">Body and agency</span></div>
+      <p class="why">Everyday objects as triggers, a camera-and-LLM pipeline on the body, and an honest look at the cost to autonomy.</p>
+    </a>
+    <a class="card" id="fitcast" href="https://www.linzhigettingit.com/projects/fitcast-a-wardrobe-screen-that-dresses-you-for-the-weather-with-a-deep-learning-model-that-sees-how-warm-your-clothes-are" target="_blank" rel="noopener">
+      <figure><img src="https://images.squarespace-cdn.com/content/v1/69129dce529ed9368b97224c/1796857143614-B367CVK6V6FZ2QML6V1F/fitcast-cover.jpg?format=1000w" alt="Fitcast screen beside a wardrobe"></figure>
+      <h3>Fitcast</h3>
+      <p class="what">A screen beside the wardrobe that dresses you for the weather from clothes you own. I trained a vision model on 89,000 garment photos to read a garment's warmth from one photo; it beats two large cloud models on my standard.</p>
+      <div class="tags"><span>Ambient screen</span><span>Deep learning</span><span>Textiles</span><span class="lens">Physical form</span><span class="lens">Sensing and context</span></div>
+      <p class="why">Computation inside a daily ritual: a wardrobe screen and a vision model that reads fabric.</p>
+    </a>
+    <a class="card" id="feeling" href="https://www.linzhigettingit.com/projects/Blog%20Post%20Title%20One-3zaa9-zlxng-67tfc-76n6z-f6we6" target="_blank" rel="noopener">
+      <figure><img src="https://images.squarespace-cdn.com/content/v1/69129dce529ed9368b97224c/1771647244522-NIBBA046LIRL2MEICW0N/Cover.png?format=1000w" alt="An NPC sitting on a bench in a VR game"></figure>
+      <h3>Feeling Invisible</h3>
+      <p class="what">A VRChat game with LLM characters built from interviews with homeless people. In a 20-person study, players' understanding and empathy rose significantly.</p>
+      <div class="tags"><span class="pub">ACM GoodIT 2025, co-first author</span><span>VR</span><span>LLM characters</span><span>Field study</span><span class="lens">Sensing and context</span><span class="lens">Body and agency</span></div>
+      <p class="why">LLM characters in VR that mediate how people see each other, built with the community they describe.</p>
+    </a>
+    <a class="card" id="syncase" href="https://www.linzhigettingit.com/projects/Blog%20Post%20Title%20One-3zaa9-zlxng-67tfc-76n6z-zaaer-dawnz" target="_blank" rel="noopener">
+      <figure><img src="https://images.squarespace-cdn.com/content/v1/69129dce529ed9368b97224c/1771648373804-7VG5IOD0PYJ68O5X8HZJ/about+me%2B+%E7%9B%AE%E5%BD%95.png?format=1000w" alt="Syncase concept sketch: a headphone case with a round screen"></figure>
+      <h3>Syncase</h3>
+      <p class="what">Headphones shut people off. Syncase is a headphone case that shows what you are listening to, so nearby listeners can share a song without interrupting each other. Concept and interface design, from a 59-person survey and 6 interviews.</p>
+      <div class="tags"><span>Concept and interface design</span><span>Social interaction</span><span class="lens">Physical form</span><span class="lens">Sensing and context</span></div>
+      <p class="why">92% were curious what others were listening to; 70% wanted a polite way to approach.</p>
+    </a>
+    <a class="card" id="annotation" href="https://www.linzhigettingit.com/projects/2qw2zdzr1jauvnpl254xnwn5pdh4wo" target="_blank" rel="noopener">
+      <figure><img src="https://images.squarespace-cdn.com/content/v1/69129dce529ed9368b97224c/1789972716085-MDGMOZXXHARQ6P0PI7HB/ScreenShot_2026-09-21_023818_032.png?format=1000w" alt="Side threads opened from highlighted phrases in an AI chat"></figure>
+      <h3>LLM Annotation Interface</h3>
+      <p class="what">AI chat is linear; thinking branches. Select any phrase in an answer to open a side thread beside it, and branch again from there. Built after interviewing 12 people; working prototype on the Gemini API.</p>
+      <div class="tags"><span class="pub">Best Product, NYU PM Boot Camp</span><span>Human-AI interaction</span><span>Interviews</span><span>Working prototype</span><span class="lens">Body and agency</span></div>
+      <p class="why">A different relationship between a person and an AI: thinking that branches instead of following a single thread.</p>
+    </a>
+  </div>
+
+</section>
+
+<section class="sec">
+  <p class="label">Other work</p>
+  <ul class="others">
+    <!-- Keep only the ones you want. Each opens in a new tab. -->
+    <li><a href="https://www.linzhigettingit.com/projects/9bo1h8k58igieers5lx6s5j6lzknlj" target="_blank" rel="noopener">Chaperone</a><span>A desktop app that lets non-coders run AI agents as an engineering team.</span></li>
+    <li><a href="https://www.linzhigettingit.com/projects/phrasewise" target="_blank" rel="noopener">Phrasewise</a><span>A language notebook that turns your saved words into gentle review.</span></li>
+    <li><a href="https://www.linzhigettingit.com/projects/Blog%20Post%20Title%20One-3zaa9-zlxng-67tfc-76n6z-b7wkh" target="_blank" rel="noopener">Pulsar</a><span>Fashion shopping with VR fitting and avatars.</span></li>
+    <li><a href="https://www.linzhigettingit.com/zombie-detail" target="_blank" rel="noopener">Digital Double</a><span>A short film made from photogrammetry scans in Unreal Engine.</span></li>
+  </ul>
+</section>
+
+</article>
