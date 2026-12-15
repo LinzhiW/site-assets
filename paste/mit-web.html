@@ -3,6 +3,9 @@
      Images: ./mit/ — swap IMG/ for the jsDelivr URL before pasting. -->
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* Squarespace layout grid: let this block's height follow its content */
+.fluid-engine:has(.mitw){display:block!important;height:auto!important;min-height:0!important}
+.fe-block:has(.mitw),.fe-block:has(.mitw) .sqs-block{height:auto!important;min-height:0!important}
 .mitw{--ink:#111;--paper:#fff;--mist:#f4f4f2;--line:#e3e2de;--muted:#62625e;--mark:#3c5bd6;box-sizing:border-box;color:var(--ink);background:var(--paper);font:400 17px/1.6 'Inter Tight',system-ui,sans-serif;max-width:1080px;margin:0 auto}
 .mitw *{box-sizing:border-box}
 .mitw h2,.mitw h3,.mitw p,.mitw ul,.mitw figure{margin:0;padding:0}
