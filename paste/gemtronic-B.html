@@ -1,0 +1,71 @@
+<article class="gmw">
+
+<section class="sec" style="border-top:0">
+  <p>Every screen and animation is drawn by one renderer, shared between the firmware and a desktop preview. The preview shows the exact 160&nbsp;×&nbsp;160 frame the ring will show, pixel for pixel, so a design can be judged on a laptop before it is flashed.</p>
+  <p>Memory is the tightest constraint. The frame lives in an 8-bit indexed buffer of 25,600 bytes, converted to full colour one row at a time on its way to the panel, instead of a full-colour frame twice that size.</p>
+  <p>The first board puts the processor, screen, battery and charging on a single piece, to get a small batch of working test rings into hands quickly. A version with a display module that detaches from interchangeable ring shells is planned for the next board.</p>
+</section>
+
+<section class="sec">
+  <h3>One semester of research, before any new feature</h3>
+  <p>From September to November 2026 I talked to experts, let strangers try the ring, and ran a design workshop. Each method is tied to one of the three questions.</p>
+  <ol class="steps">
+    <li data-when="Sep – Oct"><div><b>Three expert conversations</b>Prof. Pip Mothersill, a design researcher who led UX research on wearable devices at Meta, including the wear studies behind the Meta Neural Band, the wristband that controls Meta Ray-Ban Display. Prof. Kit McDermott, an artist whose practice centers on wearable technology. Prof. Carla Gannis, an artist working across digital and physical media. Each conversation was transcribed and coded.</div></li>
+    <li data-when="Oct"><div><b>About 40 try-ons at a hackathon</b>At Tripothon during SF Tech Week, visitors put the ring on and told me what they wanted from it. I treat these notes as weak evidence, because they were written down afterwards.</div></li>
+    <li data-when="Oct 30"><div><b>A 90-minute design workshop</b>Twelve IDM graduate students took part; seven stayed from the second activity on. The workshop had four parts, each tied to a research question.</div></li>
+  </ol>
+  <div class="ws">
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/ws-reflect.webp" alt="Participants writing reflection cards" loading="lazy"><figcaption><b>Reflect</b>Write about something you have worn for years, and something you stopped wearing. <i>RQ1</i></figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/ws-explore.webp" alt="Participants raising Yes and No paddles" loading="lazy"><figcaption><b>Explore</b>Write wishes for the ring, then everyone votes Yes or No on each one at the same time. <i>RQ2</i></figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/ws-imagine.webp" alt="Participants placing sticky notes on an idea wall" loading="lazy"><figcaption><b>Imagine</b>An open idea wall: 11 wearable ideas, only 4 of them rings. Dot votes chose four for group concepts. <i>RQ3</i></figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/ws-present.webp" alt="A group presenting its concept at a whiteboard" loading="lazy"><figcaption><b>Present and respond</b>Each group critiques another: when would you wear it, and what would make you take it off? <i>RQ1</i></figcaption></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <h3>The blind vote: playful features scored as high as practical ones</h3>
+  <p>Participants wrote wishes in one form: "When I'm ___, I wish this ring could ___, so that I could ___." I mixed my own three planned features in among them, without saying which were mine. Everyone voted at the same time with paddles. Only after the vote did I reveal my features and show the ring. This keeps people from being polite to the designer.</p>
+  <div class="grid2" style="grid-template-columns:1.6fr 1fr;align-items:center">
+  <div>
+  <div class="votes" role="img" aria-label="Yes votes out of 7 for each wish">
+    <div class="vrow mine"><span>A pet that runs with you</span><div class="vbar"><i style="width:100%"></i></div><em>7</em></div>
+    <div class="vrow mine"><span>Light and sound to show off</span><div class="vbar"><i style="width:100%"></i></div><em>7</em></div>
+    <div class="vrow"><span>Remind me at my stop</span><div class="vbar"><i style="width:100%"></i></div><em>7</em></div>
+    <div class="vrow"><span>Tell me I left my phone</span><div class="vbar"><i style="width:100%"></i></div><em>7</em></div>
+    <div class="vrow mine"><span>A tilt mini game</span><div class="vbar"><i style="width:71.4%"></i></div><em>5</em></div>
+  </div>
+  <div class="key"><span><i style="background:var(--ember)"></i>My planned features</span><span><i style="background:#bdbcb7"></i>Participants' top wishes</span></div>
+  <p class="cap">Yes votes out of 7. Counts, not percentages, because the group is small.</p>
+  </div>
+  <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/gemtronic/ws-wishes.webp" alt="Wish statements on sticky notes, with the number of Yes votes circled" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover"><figcaption class="cap">The wish statements, with Yes votes circled on each note.</figcaption></figure>
+  </div>
+  <div class="find">
+    <div><b>Play is a real reason</b><p>Six of the seven participant-written wishes were practical. Yet my playful features tied with the best of them.</p></div>
+    <div><b>Paper undersells new things</b><p>The mini game got 5 of 7 on paper, then the strongest reaction once people held the ring and played it.</p></div>
+    <div><b>Reminders, not a feed</b><p>People asked for reminders tied to a moment, like reaching a stop, not a stream of phone messages.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h3>So I removed phone notifications</h3>
+  <p>Version 1 planned phone notifications next. On a ring they compete with the phone, which shows the same message on a bigger screen. Prof. Mothersill said her own smartwatch failed because she did not want its main function, which was notifications. At the hackathon, people cared more about playing with the ring together than about messages.</p>
+  <blockquote>A bright screen "is what distinguishes your piece from other pieces."<cite>Prof. Kit McDermott, conversation, Oct 6</cite></blockquote>
+  <ul class="shift">
+    <li><s>Which single feature keeps people wearing it?</s><u>to</u><span>What does wearing it ask of the person?</span></li>
+    <li><s>Notifications and tracking</s><u>to</u><span>Expression, a companion, a few well-timed reminders</span></li>
+    <li><s>Add more features</s><u>to</u><span>A smaller, clearer core for the next version</span></li>
+  </ul>
+</section>
+
+<section class="sec next">
+  <h3>Next: does the ring stay on even when nobody uses it?</h3>
+  <p>Long-term smartwatch users interact less over time, and jewelry asks for almost no interaction at all. In spring 2027, 5 to 8 people will wear Gemtronic in two phases of at least three days each. They log every time they take it off or put it back on, and why.</p>
+  <div class="phase">
+    <div><b>Phase A: just jewelry</b>The screen shows only gem faces and the clock. No interaction.</div>
+    <div><b>Phase B: jewelry you can use</b>The display and a few chosen interactions are switched on.</div>
+  </div>
+  <p>Exit interviews ask whether they would miss it, and what it means to them. Focused tests then try one feature at a time. The work ends in my thesis exhibition in May 2027.</p>
+  <p class="cap" style="color:#a9a9a5">Gemtronic is also the first product of Aspirium, the fashion technology brand I am building. <a href="https://aspirium.co" target="_blank" rel="noopener">Visit aspirium.co</a> for pre-orders and development updates.</p>
+</section>
+
+</article>
