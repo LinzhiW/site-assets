@@ -6,7 +6,7 @@
 /* Squarespace layout grid: let this block's height follow its content */
 .fluid-engine:has(.mitw){display:block!important;height:auto!important;min-height:0!important}
 .fe-block:has(.mitw),.fe-block:has(.mitw) .sqs-block{height:auto!important;min-height:0!important}
-.mitw{--ink:#111;--paper:transparent;--mist:#e9e7e0;--line:#d9d7cf;--muted:#62625e;--mark:#3c5bd6;box-sizing:border-box;color:var(--ink);background:var(--paper);font:400 17px/1.6 'Inter Tight',system-ui,sans-serif;max-width:1280px;margin:0 auto}
+.mitw{--ink:#111;--paper:transparent;--mist:#e9e7e0;--line:#d9d7cf;--muted:#62625e;--mark:#3c5bd6;box-sizing:border-box;color:var(--ink);background:var(--paper);font:400 17px/1.6 'Inter Tight',system-ui,sans-serif;max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .mitw *{box-sizing:border-box}
 .mitw h2,.mitw h3,.mitw p,.mitw ul,.mitw figure{margin:0;padding:0}
 .mitw p{max-width:64ch}
@@ -141,9 +141,10 @@
 <script>
 /* On this page only: the site header becomes "Home / All projects / CV", and every header link opens in a new tab so reviewers keep this page */
 document.querySelectorAll('header a[href]').forEach(function(a){
+  if(a.getAttribute('href').charAt(0)==='#')return;
   var path=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'').replace(/\/$/,'');
   if(path==='/projects'){a.textContent='All projects'}
-  else if(path==='/about'){a.textContent='CV';a.href='https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@50bf0594dce2d5b217b7beebaeb85fddf94b065c/cv/Linzhi_Wang_Academic_CV.pdf'}
+  else if(path.indexOf('/about')===0){a.textContent='CV';a.href='https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@50bf0594dce2d5b217b7beebaeb85fddf94b065c/cv/Linzhi_Wang_Academic_CV.pdf'}
   a.target='_blank';a.rel='noopener';
 });
 </script>
