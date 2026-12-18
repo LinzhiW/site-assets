@@ -72,6 +72,8 @@ def build(sha: str | None) -> tuple[str, str]:
         "color:var(--ink);line-height:1.5;font-size:1.0625rem}\n"
         ".lzm h1,.lzm h2,.lzm h3,.lzm p,.lzm figure,.lzm ul{letter-spacing:normal;text-transform:none}\n"
         ".lzm section{scroll-margin-top:90px}\n"
+        "/* The site theme styles h1-h3 with its own font and colour; keep this page's. */\n"
+        ".lzm h1,.lzm h2,.lzm h3{font-family:'Archivo',system-ui,sans-serif!important;color:inherit!important;font-style:normal!important}\n"
     )
 
     if sha:
