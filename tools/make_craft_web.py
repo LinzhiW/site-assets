@@ -68,6 +68,7 @@ def build(sha: str | None) -> tuple[str, str]:
         "/* Squarespace layout grid: let this block's height follow its content */\n"
         ".fluid-engine:has(.lzm){display:block!important;height:auto!important;min-height:0!important}\n"
         ".fe-block:has(.lzm),.fe-block:has(.lzm) .sqs-block{height:auto!important;min-height:0!important}\n"
+        ".page-section:has(.lzm) .content-wrapper{padding-top:0!important;padding-bottom:0!important}\n"
         ".lzm{max-width:1320px;margin:0 auto;box-sizing:border-box;font-family:'Archivo',system-ui,sans-serif;"
         "color:var(--ink);line-height:1.5;font-size:1.0625rem}\n"
         ".lzm h1,.lzm h2,.lzm h3,.lzm p,.lzm figure,.lzm ul{letter-spacing:normal;text-transform:none}\n"
