@@ -63,13 +63,13 @@ def build(sha: str | None) -> tuple[str, str]:
     body = re.sub(r"\s*<script>.*?</script>", "", body, flags=re.S)
 
     css = scope_css(css)
-    css = css.replace(".lzm .mat{", ".lzm .mat{border-radius:4px;", 1)
     head = (
         "/* Squarespace layout grid: let this block's height follow its content */\n"
         ".fluid-engine:has(.lzm){display:block!important;height:auto!important;min-height:0!important}\n"
         ".fe-block:has(.lzm),.fe-block:has(.lzm) .sqs-block{height:auto!important;min-height:0!important}\n"
         ".page-section:has(.lzm) .content-wrapper{padding-top:0!important;padding-bottom:0!important}\n"
-        ".lzm{max-width:1320px;margin:0 auto;box-sizing:border-box;font-family:'Archivo',system-ui,sans-serif;"
+        "/* Full width on any screen; sections inside centre their own content. */\n"
+        ".lzm{width:100%;max-width:none!important;margin:0;box-sizing:border-box;font-family:'Archivo',system-ui,sans-serif;"
         "color:var(--ink);line-height:1.5;font-size:1.0625rem}\n"
         ".lzm h1,.lzm h2,.lzm h3,.lzm p,.lzm figure,.lzm ul{letter-spacing:normal;text-transform:none}\n"
         ".lzm section{scroll-margin-top:90px}\n"
