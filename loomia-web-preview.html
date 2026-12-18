@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linzhi Wang · Fabrication work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mat:#4E8A5B; --mat-line:#6FA27A; --ink:#16231B;
+    --paper:#EDEFEC; --white:#FFFFFF; --muted:#55625A;
+    --measure:62ch;
+  }
+  *{box-sizing:border-box}
+  html{font-family:"Archivo",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+  body{margin:0;line-height:1.5;font-size:1.0625rem}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit}
+  a:focus-visible{outline:3px solid var(--mat);outline-offset:3px}
+
+  /* Hero: the cutting mat */
+  .mat{
+    background-color:var(--mat);
+    background-image:
+      linear-gradient(var(--mat-line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--mat-line) 1px,transparent 1px),
+      linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+    color:var(--white);
+    padding:clamp(2rem,5vw,4.5rem) clamp(1.25rem,5vw,4.5rem) 0;
+  }
+  .mat-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,4rem);align-items:end}
+  .name{font-stretch:100%;font-weight:600;font-size:1rem;margin:0 0 3.5rem}
+  h1{font-stretch:125%;font-weight:800;font-size:clamp(2.2rem,4.8vw,4.1rem);line-height:1;letter-spacing:-.01em;margin:0 0 1.5rem;max-width:12ch}
+  .lede{font-size:1.125rem;max-width:44ch;margin:0 0 2rem;color:#E6F0E8}
+  .tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 clamp(2rem,4vw,3.5rem);padding:0;list-style:none}
+  .tools li{border:1.5px solid rgba(255,255,255,.7);border-radius:999px;font-size:.9375rem;overflow:hidden}
+  .tools a{display:block;text-decoration:none;padding:.3rem .85rem}
+  .tools a:hover{background:rgba(255,255,255,.15)}
+  .also{margin:-1.5rem 0 clamp(2rem,4vw,3.5rem);font-size:.9375rem;color:#E6F0E8}
+  .sub{font-size:1.25rem;font-weight:700;margin:3rem 0 1rem}
+  .row4 .span4{grid-column:1/-1}
+  .row4 .tile.span4 .img{aspect-ratio:928/456}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  .hero-photo{aspect-ratio:4/5;border:10px solid var(--white);border-bottom:0;box-shadow:0 -1px 0 var(--white)}
+  .hero-photo img{object-position:50% 72%}
+
+  /* Sections */
+  section{max-width:1240px;margin:0 auto;padding:clamp(3rem,7vw,6rem) clamp(1.25rem,5vw,4.5rem)}
+  .head{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem;align-items:end;margin-bottom:2.5rem}
+  h2{font-stretch:125%;font-weight:800;font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1;margin:0}
+  .head p{margin:0;max-width:var(--measure);color:var(--muted)}
+  .head p strong{color:var(--ink);font-weight:600}
+
+  /* Process strip: a real sequence, so it is numbered */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1.25rem;counter-reset:step}
+  .steps{grid-template-rows:auto auto auto auto;row-gap:.6rem}
+  .step{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:.6rem}
+  .step .main{aspect-ratio:3/4;background:#dfe3df;overflow:hidden;min-height:0}
+  .step .pair div,.step .wide{overflow:hidden}
+  .step.solo .main{grid-row:span 2;aspect-ratio:auto}
+  .step .pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .step .pair div{aspect-ratio:1}
+  .step .wide{aspect-ratio:2/1;background:#dfe3df}
+  .step h3{font-size:1.0625rem;font-weight:700;margin:.4rem 0 0;display:flex;gap:.55rem;align-items:baseline}
+  .step h3::before{counter-increment:step;content:counter(step);font-stretch:125%;font-weight:800;color:var(--mat);font-size:1.25rem}
+  .step p{margin:0;font-size:.9375rem;color:var(--muted);max-width:34ch}
+
+
+  /* Other sections: not sequences, so no numbers */
+  section + section{border-top:1px solid #cfd6cf}
+  .tile{margin:0;display:flex;flex-direction:column;gap:.4rem;min-height:0}
+  .tile .img{flex:1;min-height:0;overflow:hidden;background:#dfe3df}
+  .tile figcaption{font-size:.875rem;color:var(--muted)}
+  .mosaic{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:auto auto;gap:1rem}
+  .mosaic .cutwide{grid-column:span 2}
+  .mosaic .cutwide .img{aspect-ratio:1169/942;flex:none}
+  .mosaic .tile:not(.big):not(.cutwide) .img{aspect-ratio:3/4;flex:none}
+  .mosaic .big{grid-row:span 2}
+  .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .row4 .tile .img{aspect-ratio:3/4;flex:none}
+  .row4 .span2{grid-column:span 2}
+  .row4 .span2 .img{aspect-ratio:2/1}
+  .note{align-self:end;margin:0;color:var(--muted);font-size:.9375rem;max-width:36ch}
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .swatches .img{aspect-ratio:1;flex:none}
+  .duo{display:grid;grid-template-columns:2fr 1fr;gap:1rem}
+  .duo .img{aspect-ratio:auto;height:100%}
+  .duo .tile{height:clamp(240px,32vw,420px)}
+  .stack{display:grid;grid-template-rows:1fr 1fr;gap:1rem;height:100%}
+  .cyber{display:grid;grid-template-columns:2fr 1fr;gap:1rem;height:clamp(300px,40vw,520px)}
+  .more{margin-top:1.25rem;font-size:.9375rem}
+  .row4.build{margin-top:1rem}
+  .ringvids{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:1.25rem;align-items:start}
+  .ringvids video,.cyber video{width:100%;display:block;background:#000}
+  .ringvids video{aspect-ratio:9/16}
+  .roles{align-self:center;max-width:38ch}
+  .roles h3{font-size:1.0625rem;font-weight:700;margin:0 0 .6rem}
+  .roles p{margin:0 0 .6rem;color:var(--muted);font-size:.9375rem}
+  .roles strong{color:var(--ink);font-weight:600}
+  .cyber .tile video{height:100%;object-fit:cover}
+
+  footer.mat{padding-bottom:clamp(2rem,5vw,4rem)}
+  footer .mat-inner{display:block}
+  footer h2{color:var(--white);margin-bottom:1rem}
+  footer p{margin:.25rem 0;font-size:1.0625rem}
+  @media (max-width:900px){
+    .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+    .mosaic .big{grid-column:span 2;grid-row:auto}
+    .mosaic .big .img{aspect-ratio:4/5}
+    .row4,.swatches{grid-template-columns:1fr 1fr}
+    .duo,.cyber{grid-template-columns:1fr;height:auto}
+    .ringvids{grid-template-columns:1fr 1fr}
+    .roles{grid-column:1/-1}
+    .duo .tile{height:auto}.duo .img{aspect-ratio:2/1}
+    .cyber .img{aspect-ratio:16/9;flex:none}
+  }
+  .step h3{align-self:start}
+  @media (max-width:1100px){ .steps{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:900px){
+    .mat-inner,.head{grid-template-columns:1fr}
+    .hero-photo{max-width:420px}
+    .steps{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:520px){ .steps{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header class="mat">
+  <div class="mat-inner">
+    <div>
+      <p class="name">Linzhi Wang</p>
+      <h1>Sewing, soldering, 3D printing.</h1>
+      <p class="lede">Trained in fashion design at FIT, now building electronics at NYU. I sew, solder, print and wire things that go on the body.</p>
+      <ul class="tools" aria-label="Skills, linked to examples">
+        <li><a href="#ring">Prototyping &amp; soldering</a></li>
+        <li><a href="#printing">3D printing &amp; CAD</a></li>
+        <li><a href="#sewing">Sewing</a></li>
+        <li><a href="#arduino">Arduino</a></li>
+        <li><a href="#patterns">Pattern making</a></li>
+      </ul>
+      <p class="also">Also: laser cutting, heat press, Adobe Illustrator.</p>
+    </div>
+    <figure class="hero-photo" style="margin:0">
+      <img src="loomia/ring-final-hand.webp" alt="Silver Gemtronic ring with a green eye on its screen, worn on a hand">
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="ring">
+    <div class="head">
+      <h2 id="ring">Prototyping</h2>
+      <p><strong>Gemtronic, a smart ring whose stone is an 18&nbsp;mm round screen.</strong> I built the first working prototype and wrote the firmware, then took it through printing, assembly and testing.</p>
+    </div>
+
+    <div class="steps">
+      <article class="step">
+        <div class="main"><img src="loomia/ring-early-wired.webp" alt="Early ring prototype with its screen lit, wired to a dev board"></div>
+        <div class="pair">
+          <div><img src="loomia/ring-breadboard.webp" alt="Round display wired to a breadboard with jumper wires"></div>
+          <div><img src="loomia/ring-early-bench.webp" alt="Linzhi wiring the prototype at a workbench"></div>
+        </div>
+        <h3>Wired prototype</h3>
+        <p>First version, wired by hand to a dev board and breadboard to test the screen and sensors.</p>
+      </article>
+
+      <article class="step solo">
+        <div class="main"><img src="loomia/ring-cad-fit.webp" alt="Top and side CAD views of the circuit board placed inside the ring shell"></div>
+        <h3>CAD</h3>
+        <p>I designed the ring and built the base model around the board, battery and screen. A modeler then refined the details.</p>
+      </article>
+
+      <article class="step">
+        <div class="main"><img src="loomia/ring-batch.webp" alt="Ten round circuit boards laid out next to their screens"></div>
+        <div class="pair">
+          <div><img src="loomia/ring-pcb.webp" alt="Green round circuit board held between fingers"></div>
+          <div><img src="loomia/ring-flex.webp" alt="Board connected to a flexible cable across the fingers"></div>
+        </div>
+        <h3>Circuit board</h3>
+        <p>A round board sized to the finger, designed by our hardware designer from my prototype, running my firmware.</p>
+      </article>
+
+      <article class="step">
+        <div class="main"><img src="loomia/ring-printer.webp" alt="3D printer bed covered with printed ring shells"></div>
+        <div class="pair">
+          <div><img src="loomia/ring-kit.webp" alt="Screens, boards and printed shells sorted into kits"></div>
+          <div><img src="loomia/ring-colors.webp" alt="Three printed shells in black, clear and silver"></div>
+        </div>
+        <h3>Print and assemble</h3>
+        <p>Printed shells in several colors and materials, and sorted the parts into kits.</p>
+      </article>
+
+      <article class="step">
+        <div class="main"><img src="loomia/ring-final-green.webp" alt="Finished silver ring with a green eye on its screen"></div>
+        <div class="pair">
+          <div><img src="loomia/ring-final-blue.webp" alt="Silver ring with a blue eye worn on a finger"></div>
+          <div><img src="loomia/ring-final-battery.webp" alt="Ring screen showing its battery level"></div>
+        </div>
+        <h3>Finished ring</h3>
+        <p>Working rings in several finishes, worn on the hand.</p>
+      </article>
+    </div>
+
+    <div class="ringvids">
+      <figure class="tile"><video src="loomia/ring-assembly.mp4" poster="loomia/ring-assembly-poster.jpg" controls preload="metadata" playsinline></video><figcaption>Assembling a ring at the bench</figcaption></figure>
+      <figure class="tile"><video src="loomia/ring-demo.mp4" poster="loomia/ring-demo-poster.jpg" controls preload="metadata" playsinline></video><figcaption>The finished ring in use</figcaption></figure>
+      <div class="roles">
+        <h3>Credits</h3>
+        <p><strong>Me:</strong> the ring design and base CAD model, the hand-wired prototype, the embedded firmware, 3D printing the shells, and assembling and testing the rings.</p>
+        <p><strong>Our hardware designer:</strong> the custom circuit board, built from my prototype.</p>
+        <p><strong>A 3D modeler:</strong> refining and cleaning up my base model.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section aria-labelledby="printing">
+    <div class="head">
+      <h2 id="printing">3D printing and fabrication</h2>
+      <p><strong>A breastplate modeled, 3D printed and painted.</strong> Metal sheet sawn and torched into the flame shapes of my silver collection, and body pieces bent from wire on the dress form.</p>
+    </div>
+    <div class="row4">
+      <figure class="tile span4"><div class="img"><img src="loomia/printed.webp" alt="3D model of a sculpted breastplate next to the printed and painted result" loading="lazy"></div><figcaption>Breastplate: modeled, printed, painted</figcaption></figure>
+      </div>
+    <h3 class="sub">Cut and torched metal</h3>
+    <div class="row4">
+      <figure class="tile"><div class="img"><img src="loomia/metal-sheet.webp" alt="Black metal sheet with a flame-shaped pattern on a soldering pan" loading="lazy"></div><figcaption>Pattern on the sheet</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/metal-torch.webp" alt="Annealing metal with a torch on a soldering pan" loading="lazy"></div><figcaption>Torch work at the bench</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/metal-pieces.webp" alt="Sawn metal flame shapes with heat colors, held with tweezers" loading="lazy"></div><figcaption>Sawn pieces with heat color</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/metal-hand.webp" alt="A stack of cut copper-colored flame shapes held in a hand" loading="lazy"></div><figcaption>Finished cut-outs</figcaption></figure>
+    </div>
+    <h3 class="sub">Wire</h3>
+    <div class="row4">
+      <figure class="tile"><div class="img"><img src="loomia/wire-raw.webp" alt="Loose bent wire shapes on a table" loading="lazy"></div><figcaption>Bending the wire</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/wire-form.webp" alt="Wire bodice with beads built on a dress form" loading="lazy"></div><figcaption>Built on the form</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/wire-form2.webp" alt="Wire bodice from the side on a dress form" loading="lazy"></div><figcaption>Side view</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/wire-back.webp" alt="Model in a black gown wearing a sculpted back piece" loading="lazy"></div><figcaption>On the body</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="sewing">
+    <div class="head">
+      <h2 id="sewing">Sewing</h2>
+      <p><strong>Silver collection, my womenswear collection at FIT.</strong> I cut and sewed every look, applied the TPU prints to the leather and set the hardware by hand.</p>
+    </div>
+    <div class="mosaic">
+      <figure class="tile big"><div class="img"><img src="loomia/look-front.webp" alt="Model in a draped silver gown with a structured bodice" loading="lazy"></div><figcaption>Final look, studio shoot</figcaption></figure>
+      <figure class="tile cutwide"><div class="img"><img src="loomia/cut.webp" alt="Leather pieces cut into curved shapes, with rivets and tools on a cutting mat" loading="lazy"></div><figcaption>TPU prints, high-frequency pressed with a factory mold, applied to leather and riveted</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/look-side.webp" alt="Side view of the draped silver gown" loading="lazy"></div><figcaption>Side view</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/look-wings.webp" alt="Model crouching in a look with sheer sculpted wings" loading="lazy"></div><figcaption>Studio shoot</figcaption></figure>
+    </div>
+    <h3 class="sub">Fabric manipulation</h3>
+    <div class="swatches">
+      <figure class="tile"><div class="img"><img src="loomia/fab-burn.webp" alt="Layered white fabric with burned holes and frayed edges" loading="lazy"></div><figcaption>Burned layers</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/fab-burn2.webp" alt="Close-up of burned patches stitched with loose thread" loading="lazy"></div><figcaption>Burned and stitched</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/fab-char.webp" alt="Charred fabric with frayed threads" loading="lazy"></div><figcaption>Charred surface</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/fab-paint.webp" alt="Fabric with paint and plastic melted into it" loading="lazy"></div><figcaption>Paint and melted plastic</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/fab-quilt.webp" alt="White fabric quilted into raised bubbles" loading="lazy"></div><figcaption>Quilting</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/fab-patch.webp" alt="Strips of denim, tweed and plaid patched together" loading="lazy"></div><figcaption>Patchwork</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/fab-torch.webp" alt="A torch flame burning a pattern into denim" loading="lazy"></div><figcaption>Torch on denim</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/fab-burn-look2.webp" alt="Two people wearing burned white garments outdoors" loading="lazy"></div><figcaption>Worn</figcaption></figure>
+    </div>
+  </section>
+
+
+
+  <section aria-labelledby="arduino">
+    <div class="head">
+      <h2 id="arduino">Arduino</h2>
+      <p><strong>Cybernetic Blessing, an installation you strike with a mallet.</strong> A piezo sensor picks up the hit, and an Arduino plays a wooden-fish sound and lights a Pepper's Ghost hologram (a screen reflected in glass so the image floats).</p>
+    </div>
+    <div class="cyber">
+      <figure class="tile"><div class="img"><video src="loomia/cyber.mp4" poster="loomia/cyber-poster.jpg" controls preload="metadata" playsinline aria-label="Video of the installation being struck and responding with sound and a hologram"></video></div><figcaption>The installation in action (sound on)</figcaption></figure>
+      <div class="stack">
+        <figure class="tile"><div class="img"><img src="loomia/cyber-strike.webp" alt="Front view of the box with the hologram lit" loading="lazy"></div><figcaption>Hologram lit after a hit</figcaption></figure>
+        <figure class="tile"><div class="img"><img src="loomia/cyber-wide.webp" alt="The installation on plinths in a dark gallery" loading="lazy"></div><figcaption>In the show</figcaption></figure>
+      </div>
+    </div>
+    <div class="row4 build">
+      <figure class="tile"><div class="img"><img src="loomia/cyber-solder.webp" alt="Board held in helping hands on a soldering station" loading="lazy"></div><figcaption>Soldering the controller</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/cyber-breadboard.webp" alt="Breadboard wired to a piezo disc and a small hologram cube" loading="lazy"></div><figcaption>Piezo and Arduino on the breadboard</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/cyber-acrylic.webp" alt="Clear acrylic hologram pyramid on a phone, on a blue cutting mat" loading="lazy"></div><figcaption>Cutting the acrylic reflector</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/cyber-cube.webp" alt="Small hologram cube glowing on a test bench" loading="lazy"></div><figcaption>First hologram test</figcaption></figure>
+    </div>
+    <p class="more"><a href="https://www.linzhigettingit.com/projects?category=Physical+Computing">Watch the video on my site</a></p>
+  </section>
+  <section aria-labelledby="patterns">
+    <div class="head">
+      <h2 id="patterns">Pattern making</h2>
+      <p>I draft patterns digitally and check them in 3D before cutting fabric.</p>
+    </div>
+    <div class="duo">
+      <figure class="tile"><div class="img"><img src="loomia/pattern-flat.webp" alt="Flat pattern pieces for a top, drafted on screen with measurements" loading="lazy"></div><figcaption>Flat pattern pieces</figcaption></figure>
+      <figure class="tile"><div class="img"><img src="loomia/clo-front.webp" alt="3D garment with a white bodice and red skirt on an avatar" loading="lazy"></div><figcaption>Finished 3D look</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="mat">
+  <div class="mat-inner">
+    <h2>Linzhi Wang</h2>
+    <p><a href="mailto:lw3839@nyu.edu">lw3839@nyu.edu</a></p>
+    <p><a href="https://www.linzhigettingit.com">Full portfolio</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
