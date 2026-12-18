@@ -1,12 +1,12 @@
-"""Build the /maker page for Squarespace from loomia-web-preview.html.
+"""Build the /craft-fabrication page for Squarespace from loomia-web-preview.html.
 
 Writes two files:
-  maker-web.html          one code block to paste into the Squarespace page /maker
-  maker-web-preview.html  the same block inside a mock site header, for checking locally
+  craft-web.html          one code block to paste into the Squarespace page /craft-fabrication
+  craft-web-preview.html  the same block inside a mock site header, for checking locally
 
 Usage:
-  python tools/make_maker_web.py            # images load from ./loomia/ (local check)
-  python tools/make_maker_web.py <commit>   # images load from jsDelivr, pinned to that commit
+  python tools/make_craft_web.py            # images load from ./loomia/ (local check)
+  python tools/make_craft_web.py <commit>   # images load from jsDelivr, pinned to that commit
 
 Every CSS rule is scoped under .lzm so it cannot touch the rest of the site.
 """
@@ -78,18 +78,18 @@ def build(sha: str | None) -> tuple[str, str]:
         body = body.replace('src="loomia/', f'src="{CDN.format(sha=sha)}').replace(
             'poster="loomia/', f'poster="{CDN.format(sha=sha)}')
     block = (
-        "<!-- /maker page: hands-on work, grouped by skill (Squarespace page, one code block).\n"
-        "     Built by tools/make_maker_web.py from loomia-web-preview.html. Edit the source, then rebuild. -->\n"
+        "<!-- /craft-fabrication page: linked from the category bar on /projects, not in the nav (Squarespace page, one code block).\n"
+        "     Built by tools/make_craft_web.py from loomia-web-preview.html. Edit the source, then rebuild. -->\n"
         f"{font}\n<style>\n{head}{css}\n</style>\n<div class=\"lzm\">\n{body}\n</div>\n"
     )
     local = block if not sha else block.replace(CDN.format(sha=sha), "loomia/")
     preview = (
         '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        "<title>/maker preview</title><style>body{margin:0;background:#f3f2ee}header.site{text-align:center;padding:40px 0 20px;"
+        "<title>/craft-fabrication preview</title><style>body{margin:0;background:#f3f2ee}header.site{text-align:center;padding:40px 0 20px;"
         "font:italic 800 30px Georgia}header.site nav{font:700 17px sans-serif;margin-top:28px;display:flex;gap:80px;"
         "justify-content:center;font-style:normal}header.site a{color:#111;text-decoration:none}.wrap{padding:24px clamp(16px,3vw,40px)}"
         '</style></head><body><header class="site">Linzhi Wang<nav><a href="/">Home</a><a href="/projects">Projects</a>'
-        '<a href="/maker">Maker</a><a href="/about">About</a></nav></header><div class="wrap">\n'
+        '<a href="/about">About</a></nav></header><div class="wrap">\n'
         f"{local}</div></body></html>\n"
     )
     return block, preview
@@ -98,6 +98,6 @@ def build(sha: str | None) -> tuple[str, str]:
 if __name__ == "__main__":
     sha = sys.argv[1] if len(sys.argv) > 1 else None
     block, preview = build(sha)
-    (ROOT / "maker-web.html").write_text(block, encoding="utf-8")
-    (ROOT / "maker-web-preview.html").write_text(preview, encoding="utf-8")
-    print("maker-web.html", len(block), "bytes;", "pinned to " + sha if sha else "local image paths")
+    (ROOT / "craft-web.html").write_text(block, encoding="utf-8")
+    (ROOT / "craft-web-preview.html").write_text(preview, encoding="utf-8")
+    print("craft-web.html", len(block), "bytes;", "pinned to " + sha if sha else "local image paths")

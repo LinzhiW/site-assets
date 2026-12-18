@@ -1,5 +1,5 @@
-<!-- /maker page: hands-on work, grouped by skill (Squarespace page, one code block).
-     Built by tools/make_maker_web.py from loomia-web-preview.html. Edit the source, then rebuild. -->
+<!-- /craft-fabrication page: linked from the category bar on /projects, not in the nav (Squarespace page, one code block).
+     Built by tools/make_craft_web.py from loomia-web-preview.html. Edit the source, then rebuild. -->
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
 /* Squarespace layout grid: let this block's height follow its content */
@@ -41,7 +41,9 @@
   .lzm .tools li{border:1.5px solid rgba(255,255,255,.7);border-radius:999px;font-size:.9375rem;overflow:hidden}
   .lzm .tools a{display:block;text-decoration:none;padding:.3rem .85rem}
   .lzm .tools a:hover{background:rgba(255,255,255,.15)}
-  .lzm .also{margin:-1.5rem 0 clamp(2rem,4vw,3.5rem);font-size:.9375rem;color:#E6F0E8}
+  .lzm .kit{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin:0}
+  .lzm .kit dt{font-weight:700;margin:0 0 .5rem;padding-top:.75rem;border-top:2px solid var(--ink)}
+  .lzm .kit dd{margin:0;color:var(--muted);font-size:.9375rem;line-height:1.6}
   .lzm .sub{font-size:1.25rem;font-weight:700;margin:3rem 0 1rem}
   .lzm .row4 .span4{grid-column:1/-1}
   .lzm .row4 .tile.span4 .img{aspect-ratio:928/456}
@@ -116,6 +118,7 @@
     .lzm .mosaic .big .img{aspect-ratio:4/5}
     .lzm .row4,.lzm .swatches{grid-template-columns:1fr 1fr}
     .lzm .duo,.lzm .cyber{grid-template-columns:1fr;height:auto}
+    .lzm .kit{grid-template-columns:1fr 1fr}
     .lzm .ringvids{grid-template-columns:1fr 1fr}
     .lzm .roles{grid-column:1/-1}
     .lzm .duo .tile{height:auto}.lzm .duo .img{aspect-ratio:2/1}
@@ -135,8 +138,8 @@
 <header class="mat">
   <div class="mat-inner">
     <div>
-            <h1>Sewing, soldering, 3D printing.</h1>
-      <p class="lede">Trained in fashion design at FIT, now building electronics at NYU. I sew, solder, print and wire things that go on the body.</p>
+            <h1>Craft &amp; Fabrication</h1>
+      <p class="lede">Fashion design at FIT, electronics at NYU. Sewing, 3D printing, metalwork, soldering and Arduino, grouped by skill.</p>
       <ul class="tools" aria-label="Skills, linked to examples">
         <li><a href="#ring">Prototyping &amp; soldering</a></li>
         <li><a href="#printing">3D printing &amp; CAD</a></li>
@@ -144,7 +147,6 @@
         <li><a href="#arduino">Arduino</a></li>
         <li><a href="#patterns">Pattern making</a></li>
       </ul>
-      <p class="also">Also: laser cutting, heat press, Adobe Illustrator.</p>
     </div>
     <figure class="hero-photo" style="margin:0">
       <img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@e4b4e8081a8ac4da4deedd5cd3fd4d987f227462/loomia/ring-final-hand.webp" alt="Silver Gemtronic ring with a green eye on its screen, worn on a hand">
@@ -288,7 +290,6 @@
       <figure class="tile"><div class="img"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@e4b4e8081a8ac4da4deedd5cd3fd4d987f227462/loomia/cyber-acrylic.webp" alt="Clear acrylic hologram pyramid on a phone, on a blue cutting mat" loading="lazy"></div><figcaption>Cutting the acrylic reflector</figcaption></figure>
       <figure class="tile"><div class="img"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@e4b4e8081a8ac4da4deedd5cd3fd4d987f227462/loomia/cyber-cube.webp" alt="Small hologram cube glowing on a test bench" loading="lazy"></div><figcaption>First hologram test</figcaption></figure>
     </div>
-    <p class="more"><a href="https://www.linzhigettingit.com/projects?category=Physical+Computing">Watch the video on my site</a></p>
   </section>
   <section aria-labelledby="patterns">
     <div class="head">
@@ -299,6 +300,17 @@
       <figure class="tile"><div class="img"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@e4b4e8081a8ac4da4deedd5cd3fd4d987f227462/loomia/pattern-flat.webp" alt="Flat pattern pieces for a top, drafted on screen with measurements" loading="lazy"></div><figcaption>Flat pattern pieces</figcaption></figure>
       <figure class="tile"><div class="img"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@e4b4e8081a8ac4da4deedd5cd3fd4d987f227462/loomia/clo-front.webp" alt="3D garment with a white bodice and red skirt on an avatar" loading="lazy"></div><figcaption>Finished 3D look</figcaption></figure>
     </div>
+  </section>
+  <section aria-labelledby="tools">
+    <div class="head">
+      <h2 id="tools">Tools</h2>
+    </div>
+    <dl class="kit">
+      <div><dt>Fabrication</dt><dd>3D printing, laser cutting, heat press, soldering, metal sawing and torch work</dd></div>
+      <div><dt>Sewing</dt><dd>Garment construction, pattern making, fabric manipulation, CLO3D</dd></div>
+      <div><dt>Electronics</dt><dd>Arduino, ESP32-C3, breadboard prototyping, sensors</dd></div>
+      <div><dt>Software</dt><dd>Rhino, Blender, Adobe Creative Suite, Figma</dd></div>
+    </dl>
   </section>
 </main>
 
