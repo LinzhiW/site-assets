@@ -1,0 +1,81 @@
+<!-- Homepage 3D objects: swaps each TinyGLB iframe for a model from LinzhiW/site-assets.
+     Drag turns a model; a click follows its link. Paste ABOVE the GO-button script, and take the
+     four TinyGLB ids out of that script's linkMap and positionMap so it adds no GO buttons. -->
+<style>
+  /* Gemtronic ring (34310120) and the NO SUBSTITUTE sticker (47ae1a06) trade places. These override
+     the grid positions set in the editor, so the editor still shows them where they were. */
+  .fe-block-34310120c40d225882c5 { grid-area: 118 / 2 / 124 / 10 !important; }
+  .fe-block-47ae1a060117d17856bc { grid-area: 80 / 2 / 87 / 10 !important; }
+  @media (min-width: 768px) {
+    .fe-block-34310120c40d225882c5 { grid-area: 1 / 17 / 5 / 21 !important; }
+    .fe-block-47ae1a060117d17856bc { grid-area: 16 / 11 / 22 / 15 !important; }
+  }
+</style>
+<script>
+(function () {
+  var base = "https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@v3/web/";
+  var models = {
+    "dd946086ec624ea8b1b32bf89a0a7d6e": { file: "folder", label: "Folder", href: "https://www.linzhigettingit.com/projects", orbit: "-33.93deg 72.57deg 461.5m", fov: "30deg" },
+    "06269cd2ae3341a58990136e1ad80d7a": { file: "about-me-card", label: "About me", href: "https://www.linzhigettingit.com/about-me", orbit: "-1.505deg 94.58deg 7.262m", fov: "30deg" },
+    "cf3577d27c0244f9b1f29cbbaf09fb21": { file: "sunglasses", label: "Sunglasses", href: "https://www.linzhigettingit.com/projects/Blog%20Post%20Title%20One-3zaa9-zlxng-67tfc-76n6z" },
+    "7eaa4d9bd10b49658cdd7a0c687e3625": { file: "gemtronic-ring", label: "Gemtronic ring by ASPIRIUM", href: "https://aspirium.co", orbit: "30deg 62deg 230m", newTab: true },
+    "53b9c3c574c2434f9bb265e703fcc9f9": { file: "arduino", label: "Arduino: Craft & Fabrication", href: "https://www.linzhigettingit.com/craft-fabrication", orbit: "25deg 50deg auto", fov: "30deg" },  // was the flip phone; model by kakaeka, CC BY 4.0
+    "76bf9338d1274a86b96090285e7e1c75": { file: "star", label: "Star", orbit: "86.88deg 90.09deg 2.029m", fov: "30deg", animate: true }
+  };
+  // The old iframe stays in the block, hidden and blanked: the page loader counts iframes and
+  // waits for their load event, and the hover-video script finds the sunglasses by its src.
+  // "about:blank#<id>" keeps that id findable; the ring's iframe drops it, so the headphones
+  // video no longer plays over the ring.
+  var keepIdForHover = { "cf3577d27c0244f9b1f29cbbaf09fb21": true };
+  // Pixels to push a block's model down, so the bottom row clears the "LINZHI IS GETTING IT" text.
+  var shiftDown = {
+    "block-db35e4b8967391a7eb5a": 60   // star, bottom right
+  };
+  // On wide screens the Arduino (was the flip phone) and the FaSHioN button sit on the NO SUBSTITUTE sticker's
+  // centre line. Measured rather than fixed, because the grid rows change height with the window.
+  function alignToSticker() {
+    var sticker = document.querySelector(".fe-block-47ae1a060117d17856bc img");
+    var row = [
+      document.querySelector("#block-0bb2861a69c40029248b .lz-model"),
+      document.querySelector(".fe-block-c027d63033ef6a7da1ce")
+    ];
+    row.forEach(function (el) { if (el) el.style.transform = ""; });
+    if (!sticker || !window.matchMedia("(min-width: 768px)").matches) return;
+    var s = sticker.getBoundingClientRect();
+    var centre = s.top + s.height / 2;
+    row.forEach(function (el) {
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      el.style.transform = "translateY(" + Math.round(centre - (r.top + r.height / 2)) + "px)";
+    });
+  }
+  function swap() {
+    document.querySelectorAll('iframe[src*="viewer.tinyglb.com/"]').forEach(function (frame) {
+      var id = frame.src.split("?")[0].split("/").pop();
+      var m = models[id];
+      if (!m) return;
+      var el = document.createElement("div");
+      el.className = "lz-model";
+      el.style.height = frame.style.height || "100px";
+      el.style.width = frame.style.width || "100%";
+      el.setAttribute("aria-label", m.label);
+      el.dataset.src = base + m.file + ".glb";
+      if (m.href) el.dataset.href = m.href;
+      if (m.orbit) el.dataset.orbit = m.orbit;
+      if (m.fov) el.dataset.fov = m.fov;
+      if (m.animate) el.dataset.animate = "";
+      if (m.newTab) el.dataset.newTab = "";
+      var block = frame.closest(".sqs-block");
+      if (block && shiftDown[block.id]) el.style.transform = "translateY(" + shiftDown[block.id] + "px)";
+      frame.parentNode.insertBefore(el, frame);
+      frame.style.display = "none";
+      frame.src = keepIdForHover[id] ? "about:blank#" + id : "about:blank";
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", swap);
+  else swap();
+  window.addEventListener("load", alignToSticker);
+  window.addEventListener("resize", alignToSticker);
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@v2/lz-models.js"></script>
