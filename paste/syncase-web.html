@@ -6,7 +6,7 @@
 <!-- ===== CODE BLOCK 1 ===== -->
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-.syc{--ink:#17161a;--paper:#f4f3ea;--mist:#e9e7dc;--line:#dcd9cd;--muted:#67666b;--signal:#e4532c;--led:#7ee36f;box-sizing:border-box;color:var(--ink);background:transparent;font:400 17px/1.6 'Inter Tight',system-ui,sans-serif;max-width:1080px;margin:0 auto}
+.syc{--ink:#17161a;--paper:#f4f3ea;--mist:#e9e7dc;--line:#dcd9cd;--muted:#67666b;--signal:#e4532c;--led:#7ee36f;box-sizing:border-box;color:var(--ink);background:transparent;font:400 17px/1.6 'Inter Tight',system-ui,sans-serif;max-width:none;margin:0 auto}
 .syc *{box-sizing:border-box}
 .syc h3,.syc h4,.syc p,.syc figure,.syc ol,.syc ul,.syc table{margin:0;padding:0}
 .syc h3{font:700 clamp(22px,2.6vw,30px)/1.15 Montserrat,sans-serif!important;letter-spacing:-.02em;color:var(--ink)!important;max-width:30ch}
@@ -79,11 +79,11 @@
 .syc .method b{display:block;font:700 17px/1.3 Montserrat,sans-serif;margin-bottom:4px}
 .syc .method span{font-size:14.5px;color:var(--muted);line-height:1.45;display:block}
 
-.syc .points{list-style:none}
-.syc .points li{padding:14px 0;border-top:1px solid var(--line);font-size:15.5px;max-width:78ch}
-.syc .points li:last-child{border-bottom:1px solid var(--line)}
+.syc .points{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,32px);margin-top:24px}
+.syc .points li{padding-top:16px;border-top:3px solid var(--ink);font-size:15.5px;line-height:1.55}
+@media (max-width:760px){.syc .points{grid-template-columns:1fr}}
 .syc .points b{font-family:Montserrat,sans-serif;font-weight:700}
-.syc .src{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.syc .src{display:block;font-size:13px;color:var(--muted);margin-top:8px}
 
 .syc .cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
 .syc .cmp th,.syc .cmp td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-top:1px solid var(--line)}
@@ -269,7 +269,7 @@
     <li>Headphones work as "transitional objects": they ease fear and anxiety when we are away from loved ones. The same comfort can <span class="mark">get in the way of connecting with the people around us</span>.<span class="src">Attachment theory</span></li>
     <li>In a mixed-methods study on crowded housing, participants said they would be <span class="mark">less likely to talk to people shown wearing headphones</span>. Some office workers used headphones on purpose to control attention and interruptions.<span class="src">Quasi-experimental study from Cornell</span></li>
   </ul>
-  <p>Headphone brands seem to know this. More and more products now help users <span class="mark">hear and talk to the people around them</span>: Bose Ultra Open Earbuds, Transparency mode on AirPods Pro, open-ear bone-conduction headphones, and Speak-to-Chat on Sony's WH-1000XM4.</p>
+  <p class="note" style="margin-top:24px">Headphone brands seem to know this. More and more products now help users <span class="mark">hear and talk to the people around them</span>: Bose Ultra Open Earbuds, Transparency mode on AirPods Pro, open-ear bone-conduction headphones, and Speak-to-Chat on Sony's WH-1000XM4.</p>
 </section>
 
 <section class="sec">
