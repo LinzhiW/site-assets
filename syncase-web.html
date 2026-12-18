@@ -22,7 +22,7 @@
 .syc .mark{color:var(--signal);font-weight:600}
 
 /* header: the original poster layout, scaled with the page width */
-.syc .hero{container-type:inline-size;background:#000;color:#fff}
+.syc .hero{container-type:inline-size;background:#000;color:#fff;--hw:min(1240px,100vw - 48px);width:var(--hw);max-width:none;margin-left:calc(50% - var(--hw)/2)}
 .syc .poster{position:relative;aspect-ratio:1704/594;overflow:hidden}
 .syc .poster>*{position:absolute;margin:0}
 .syc .p-case{left:24.6%;top:-1%;width:34.5%;z-index:1}
