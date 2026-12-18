@@ -6,7 +6,6 @@
 <!-- ===== CODE BLOCK 1 ===== -->
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-.blog-item-top-wrapper{display:none!important}
 .syc{--ink:#17161a;--paper:#fff;--mist:#f3f3f1;--line:#e2e1de;--muted:#67666b;--signal:#e4532c;--led:#7ee36f;box-sizing:border-box;color:var(--ink);background:var(--paper);font:400 17px/1.6 'Inter Tight',system-ui,sans-serif;max-width:1080px;margin:0 auto}
 .syc *{box-sizing:border-box}
 .syc h3,.syc h4,.syc p,.syc figure,.syc ol,.syc ul,.syc table{margin:0;padding:0}
@@ -22,21 +21,42 @@
 .syc .grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);align-items:start}
 .syc .mark{color:var(--signal);font-weight:600}
 
-/* header */
-.syc .hero{display:grid;grid-template-columns:.95fr 1.05fr;background:#000;color:#fff}
-.syc .hero-text{padding:clamp(28px,4.5vw,56px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
-.syc .hero-name{font:800 clamp(46px,8vw,100px)/.9 Montserrat,sans-serif;letter-spacing:-.045em}
-.syc .hero-line{font:700 clamp(20px,2.3vw,27px)/1.22 Montserrat,sans-serif;color:#ff8a63;max-width:22ch}
-.syc .hero p{color:#d6d5d2}
-.syc .hero-img{min-height:460px;background:#000 url('IMG/hero.webp') 42% 50%/cover no-repeat}
-.syc .facts{display:flex;flex-wrap:wrap;gap:8px}
-.syc .facts span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;font-size:13.5px;color:#eee}
-.syc .facts .on{display:inline-flex;align-items:center;gap:8px}
-.syc .facts .on:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--led);box-shadow:0 0 8px var(--led)}
+/* header: the original poster layout, scaled with the page width */
+.syc .hero{container-type:inline-size;background:#000;color:#fff}
+.syc .poster{position:relative;aspect-ratio:1704/594;overflow:hidden}
+.syc .poster>*{position:absolute;margin:0}
+.syc .p-case{left:24.6%;top:-1%;width:34.5%;z-index:1}
+.syc .p-case img,.syc .p-hp img{width:100%}
+.syc .p-hp{right:2.6%;top:8%;width:27%;z-index:1}
+.syc .p-h{font:700 2.25cqw/1.1 Montserrat,sans-serif;color:var(--signal);letter-spacing:-.01em}
+.syc .p-left{left:6.2%;top:11%;width:24%;z-index:2;text-shadow:0 0 1.2cqw #000,0 0 .4cqw #000}
+.syc .p-left p{font-size:1.32cqw;line-height:1.5;color:#f1f0ed;margin-top:1.6cqw;max-width:none}
+.syc .p-left .mark{color:#ff7448}
+.syc .p-out{left:56.5%;top:12%;z-index:2}
+.syc .p-label{right:21.2%;top:28.5%;z-index:2;text-align:right;font:700 1.1cqw/1.4 Montserrat,sans-serif}
+.syc .p-label b{display:block;font-size:1.55cqw;margin:0 6.5cqw .9cqw 0;text-align:right}
+.syc .p-line{left:49.6%;top:48.6%;width:36.6%;border-top:.17cqw dashed var(--signal);z-index:3}
+.syc .p-line:before{content:"";position:absolute;left:-.55cqw;top:-.62cqw;width:1.1cqw;height:1.1cqw;border-radius:50%;background:var(--signal)}
+.syc .p-line:after{content:"";position:absolute;right:-.3cqw;top:-.62cqw;border:.55cqw solid transparent;border-left:.9cqw solid var(--signal);border-right:0}
+.syc .p-keys{left:57.4%;top:53.5%;z-index:2;list-style:none;font-size:1.05cqw;line-height:1.5;color:#e8e7e4}
+.syc .p-keys li:first-child{font-weight:600;color:#fff}
+@container (max-width:880px){
+ .syc .poster{aspect-ratio:auto;display:flex;flex-direction:column;gap:16px;padding:0 20px 28px}
+ .syc .poster>*{position:static;width:auto}
+ .syc .p-case{order:-1;width:86%;margin:0 auto}
+ .syc .p-left{width:auto;text-shadow:none}
+ .syc .p-h{font-size:24px}
+ .syc .p-left p{font-size:16px;margin-top:12px}
+ .syc .p-out{margin-top:20px}
+ .syc .p-hp{width:80%;margin:0 auto}
+ .syc .p-label{text-align:left;font-size:15px}
+ .syc .p-label b{font-size:18px;margin:0 0 4px;text-align:left}
+ .syc .p-keys{font-size:15px}
+ .syc .p-line{display:none}
+}
 
 @media (max-width:760px){
- .syc .hero,.syc .grid2{grid-template-columns:1fr}
- .syc .hero-img{min-height:300px;order:-1}
+ .syc .grid2{grid-template-columns:1fr}
 }
 
 /* article */
@@ -71,6 +91,56 @@
 .syc .cmp tbody th{font:700 16px/1.3 Montserrat,sans-serif;white-space:nowrap}
 .syc .cmp tr:last-child td,.syc .cmp tr:last-child th{border-bottom:1px solid var(--line)}
 .syc .note{background:var(--mist);padding:18px 22px;font-size:16px;max-width:none}
+
+.syc .kicker{font:800 clamp(30px,4.2vw,46px)/1 Montserrat,sans-serif!important;letter-spacing:-.03em;color:var(--signal)!important;margin:0 0 -4px!important}
+.syc .sec h3{font-size:clamp(19px,2vw,24px)!important}
+.syc .modrow{display:grid;grid-template-columns:1514fr 440fr;gap:clamp(10px,1.5vw,18px);align-items:stretch}
+.syc .modrow figure{display:flex;align-items:center;justify-content:center;padding:0}
+.syc .modrow img{width:100%;height:100%;object-fit:contain}
+@media (max-width:760px){.syc .modrow{grid-template-columns:1fr}.syc .modrow figure:last-child{max-width:320px;margin:0 auto}}
+
+.syc .finds{display:grid;grid-template-columns:repeat(3,1fr);column-gap:16px;row-gap:0;margin-top:24px}
+.syc .finds>div{background:var(--mist);padding:22px 22px 0;font-size:15px;line-height:1.5;color:#38373b}
+.syc .finds>div.s{padding:0 22px 24px}
+.syc .finds>div.s>div{border-top:2px solid var(--ink);padding-top:16px}
+.syc .finds .lab{display:block;font:700 13.5px/1.2 Montserrat,sans-serif;color:var(--signal);margin-bottom:6px}
+.syc .finds b{display:block;font:700 16.5px/1.3 Montserrat,sans-serif;color:var(--ink);margin-bottom:8px}
+.syc .finds>div:not(.s) p{padding-bottom:20px}
+.syc .finds em{font-style:normal;color:var(--signal)}
+.syc .ch{display:grid;grid-template-columns:1fr 64px 1.25fr;align-items:center;margin-top:34px}
+.syc .ch h4{font:800 22px/1.1 Montserrat,sans-serif!important;color:var(--signal)!important;margin-bottom:10px}
+.syc .ch .con p{font-size:16px}
+.syc .ch .arr{height:0;border-top:2px dashed var(--signal);position:relative;margin:0 8px}
+.syc .ch .arr:after{content:"";position:absolute;right:-2px;top:-7px;border:6px solid transparent;border-left:9px solid var(--signal);border-right:0}
+.syc .hmw{background:var(--ink);color:#fff;padding:clamp(22px,3vw,34px)}
+.syc .hmw h4{color:#ff8a63!important}
+.syc .hmw p{font:700 clamp(18px,2vw,23px)/1.35 Montserrat,sans-serif;max-width:none}
+.syc .hmw span{color:#ff8a63}
+.syc .pi{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px);margin-top:24px}
+.syc .pi figure>div,.syc .pi img{aspect-ratio:555/424;width:100%;object-fit:cover;display:block}
+.syc .pi svg{width:100%;height:100%;display:block}
+.syc .pi .step{display:block;font:700 13.5px/1.2 Montserrat,sans-serif;color:var(--signal);margin:12px 0 4px}
+.syc .pi figcaption{font-size:14.5px;line-height:1.45;color:#38373b}
+@media (max-width:760px){
+ .syc .finds{grid-template-columns:1fr}
+ .syc .finds .f1{order:1}.syc .finds .s1{order:2;margin-bottom:14px}.syc .finds .f2{order:3}.syc .finds .s2{order:4;margin-bottom:14px}.syc .finds .f3{order:5}.syc .finds .s3{order:6}
+ .syc .ch{grid-template-columns:1fr}.syc .ch .arr{display:none}.syc .hmw{margin-top:18px}
+ .syc .pi{grid-template-columns:1fr}
+}
+
+.syc .appic{width:34px;height:34px;vertical-align:middle;margin-right:12px;display:inline-block}
+.syc .sec h3.part{margin-top:48px;padding-top:30px;border-top:1px solid var(--line)}
+@media (max-width:760px){
+  }
+
+.syc .tmwrap{margin-top:26px;overflow-x:auto}
+.syc .tmap{display:block;width:100%;min-width:760px;height:auto}
+.syc .tmap text{font:600 22px Montserrat,sans-serif;fill:#1b1b1f;text-anchor:middle}
+.syc .tmnotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.syc .tmnotes div{background:var(--mist);padding:18px 20px;font-size:14.5px;line-height:1.5;color:#38373b}
+.syc .tmnotes b{color:var(--signal);font-weight:700}
+.syc .tmnotes h4{margin-bottom:8px}
+@media (max-width:760px){.syc .tmnotes{grid-template-columns:1fr}}
 
 /* survey */
 .syc .charts{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);margin-top:26px}
@@ -142,15 +212,18 @@
 </style>
 
 <article class="syc">
-<header class="hero">
-  <div class="hero-text">
-    <div class="hero-name">Syncase</div>
-    <div class="hero-line">A headphone case that tells others you are open to talk.</div>
-    <p>A smart, social headphone case with a built-in power bank, paired with an app. It shows what its owner is listening to, signals when they are happy to be approached, and lets two strangers share a song with one click.</p>
-    <div class="facts"><span class="on">Hardware + app concept</span><span>59-person survey</span><span>6 interviews</span><span>3D modeling and app prototype</span></div>
+<header class="hero"><div class="poster">
+  <figure class="p-case"><img src="IMG/hero-case.webp" alt="3D render of the Syncase case: a molten chrome shell around a patterned screen, with a green indicator light"></figure>
+  <div class="p-left">
+    <div class="p-h">Syncase Background</div>
+    <p>Headphones have become part of daily life, and I was always curious about what other people were listening to. Yet I always <span class="mark">hesitate to talk to people who are wearing headphones</span>. Do they put a psychological wall between us? To lower it, I designed a <span class="mark">hardware product paired with an app</span>.</p>
   </div>
-  <div class="hero-img" role="img" aria-label="3D render of the Syncase headphone case: a chrome shell with a round screen and a green indicator light"></div>
-</header>
+  <div class="p-h p-out">Design Outcome 1</div>
+  <div class="p-label"><b>Syncase</b>Smart Social-Enabled Headphone Case<br>with embedded power bank</div>
+  <i class="p-line" aria-hidden="true"></i>
+  <ul class="p-keys"><li>Keywords:</li><li>Hardware-Software Synergy</li><li>Music Sharing</li><li>Social Interaction</li><li>Next-Gen Accessories</li></ul>
+  <figure class="p-hp"><img src="IMG/outcome-headphones.webp" alt="Over-ear headphones with the Syncase case clipped on, its clear shell around a colourful screen and a green light"></figure>
+</div></header>
 </article>
 
 <!-- ===== Squarespace video blocks go here: scenario film (3:09), then render loop (0:05) ===== -->
@@ -159,11 +232,13 @@
 <article class="syc">
 
 <section class="sec">
+  <h2 class="kicker">Background</h2>
   <p class="lead">I feel incomplete when I leave home without headphones, and I am always curious about what other people are listening to. Yet I always <span class="mark">hesitate to talk to people who are wearing headphones</span> in public.</p>
   <p>Headphones and earbuds have become part of daily life. That made me wonder whether wearing them everywhere puts a psychological wall between us and the people around us. Syncase is my answer: a <span class="mark">hardware product paired with an app</span>, designed to lower that wall and make it easier to start a conversation.</p>
 </section>
 
 <section class="sec">
+  <h2 class="kicker">Historical Analysis</h2>
   <h3>Seventy years of headphones pulling us inward</h3>
   <p>I traced how headphones changed people's relationship with the space around them.</p>
   <ol class="timeline">
@@ -176,6 +251,7 @@
 </section>
 
 <section class="sec">
+  <h2 class="kicker">Research Process</h2>
   <h3>How I researched it</h3>
   <ol class="method">
     <li><b>Historical analysis</b><span>A timeline of headphones' social and psychological effects.</span></li>
@@ -186,6 +262,7 @@
 </section>
 
 <section class="sec">
+  <h2 class="kicker">Secondary Research</h2>
   <h3>Headphones can make people lonelier</h3>
   <ul class="points">
     <li>Heavy users of portable audio feel <span class="mark">significantly more socially lonely</span> than light users, in a study of 58 college students' listening habits.<span class="src">Study from USC</span></li>
@@ -196,21 +273,23 @@
 </section>
 
 <section class="sec">
+  <h2 class="kicker">Trend Analysis</h2>
   <h3>Music apps are starting to connect people</h3>
   <p>I compared the social features of music apps and devices.</p>
   <table class="cmp">
     <thead><tr><th>Product</th><th>What it lets you do</th></tr></thead>
     <tbody>
-      <tr><th>Spotify Jam</th><td>Friends who join can listen and add songs to the queue together. Starting a Jam needs Premium.</td></tr>
-      <tr><th>MiaoShi</th><td>Matches users by music taste so they can meet like-minded friends at offline events or swap playlists.</td></tr>
-      <tr><th>Music Mate</th><td>Shows who is listening to the same song on a map, so you can find music lovers nearby.</td></tr>
-      <tr><th>Hei-Five</th><td>A share button that instantly sends a song, or builds a playlist, with someone who has the same device.</td></tr>
+      <tr><th><img class="appic" src="IMG/app-spotify.webp" alt="">Spotify Jam</th><td>Friends who join can listen and add songs to the queue together. Starting a Jam needs Premium.</td></tr>
+      <tr><th><img class="appic" src="IMG/app-miaoshi.webp" alt="">MiaoShi</th><td>Matches users by music taste so they can meet like-minded friends at offline events or swap playlists.</td></tr>
+      <tr><th><img class="appic" src="IMG/app-musicmate.webp" alt="">Music Mate</th><td>Shows who is listening to the same song on a map, so you can find music lovers nearby.</td></tr>
+      <tr><th><img class="appic" src="IMG/app-heifive.webp" alt="">Hei-Five</th><td>A share button that instantly sends a song, or builds a playlist, with someone who has the same device.</td></tr>
     </tbody>
   </table>
   <p class="note">People clearly want <b>personal, social connections built on shared music taste</b>. There is room for a product that helps them connect <b>offline</b>, in places like concerts and public spaces.</p>
 </section>
 
 <section class="sec">
+  <h2 class="kicker">Survey</h2>
   <h3>Most people are curious, not trying to hide</h3>
   <div class="charts">
     <div class="chart">
@@ -244,6 +323,7 @@
 </section>
 
 <section class="sec">
+  <h2 class="kicker">Personas</h2>
   <h3>Three people I designed for</h3>
   <div class="people">
     <figure><q>I don't want to be considered rude if I interrupt someone with headphones.</q><figcaption><b>Riley Grossman</b>24, bartender. 3–5 hours of headphones a day.</figcaption></figure>
@@ -253,6 +333,32 @@
 </section>
 
 <section class="sec">
+  <h2 class="kicker">Target Venue</h2>
+  <h3>Two strangers on a subway car</h3>
+  <p>Two strangers sit across from each other, both wearing headphones. One wonders what the other is listening to but feels too embarrassed to ask. The other would like to talk, but worries about being rude. Syncase is designed for this moment.</p>
+  <figure><a href="IMG/target-venue.webp" target="_blank" rel="noopener"><img src="IMG/target-venue.webp" alt="Photo of a subway car with two passengers in headphones and their thoughts: I wonder what he is listening to, but it is so embarrassing to ask; How should I approach her? What if she does not want to be disturbed?" loading="lazy"></a></figure>
+</section>
+
+<section class="sec">
+  <h2 class="kicker">Research Findings</h2>
+  <h3>What people asked for, and how Syncase answers</h3>
+  <div class="finds">
+    <div class="f1"><span class="lab">Finding 1</span><b>A polite way in</b><p>Interviewees wanted a way to tell whether someone wearing headphones is open to being approached. They want to start a conversation without being too direct or disturbing.</p></div>
+    <div class="f2"><span class="lab">Finding 2</span><b>Both sides choose</b><p>When the other person is not interested, the moment they put their headphones back on feels awkward. Both people should get to decide whether to talk.</p></div>
+    <div class="f3"><span class="lab">Finding 3</span><b>Share music without words</b><p>One interviewee wanted song titles to be visible, so others could see what they are listening to without starting a conversation. But the design should not be flashy.</p></div>
+    <div class="s s1"><div><span class="lab">Solution 1</span><b>Show social status</b><p>Show who is open to talk with a light, or by making them findable in a nearby app. <em>Like a walkie-talkie, both people need to be on the same channel to start talking.</em></p></div></div>
+    <div class="s s2"><div><span class="lab">Solution 2</span><b>Mutual selection</b><p>Find other willing users nearby and send a music-sharing request. A chat opens only if the invitation is accepted.</p></div></div>
+    <div class="s s3"><div><span class="lab">Solution 3</span><b>A small screen</b><p>A small LED screen shows the song or its rhythm. To keep it subtle, <em>put the screen on the headphone case</em>.</p></div></div>
+  </div>
+  <div class="ch">
+    <div class="con"><h4>Conclusion</h4><p>People need a respectful way to balance personal space with real social moments. Both people should be on the same channel, choose each other, and swap songs quietly.</p></div>
+    <i class="arr" aria-hidden="true"></i>
+    <div class="hmw"><h4>How Might We</h4><p>How might we <span>reduce the social barrier of headphone use</span> by creating a mutual connection feature centered on music sharing?</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="kicker">Concept Diagram</h2>
   <h3>The case becomes a signal</h3>
   <p>Syncase is a smart headphone case with a built-in power bank. It clips onto the headphones, so the people around you can see it.</p>
   <div class="grid2">
@@ -267,62 +373,38 @@
 </section>
 
 <section class="sec">
-  <h3>A radar for people nearby</h3>
+  <h2 class="kicker">Prototype</h2>
+  <h3>Hardware: the case</h3>
+  <div class="modrow">
+    <figure class="dark"><a href="IMG/modeling-notes.webp" target="_blank" rel="noopener"><img src="IMG/modeling-notes.webp" alt="Three renders of the case with notes: the LED screen can be customised in the app; one click turns the screen on, a double click switches to social mode, a press turns it off; click to approve a music-sharing request; the built-in power bank charges the screen and headphones" loading="lazy"></a></figure>
+    <figure class="dark"><img src="IMG/exploded.webp" alt="Exploded render of the case showing the screen layer and internal parts" loading="lazy"></figure>
+  </div>
+  <p class="cap">Left: the case from the front, side and back, with how each part works. Right: an exploded view of the screen and internal parts.</p>
+  <h3 class="part">Software: a radar for people nearby, inspired by sonar</h3>
   <p>The app shows other Syncase users around you, so you can reach out without interrupting their music.</p>
-  <div class="grid2">
-    <figure><img src="IMG/radar-off.webp" alt="Radar screen in the app, before starting, with a Start button in the middle" loading="lazy"><figcaption class="cap">Press Start to turn on the radar and let the app use your location.</figcaption></figure>
-    <figure><img src="IMG/radar-on.webp" alt="Radar screen showing your avatar in the centre, orange dots for nearby users and a green scanning sector" loading="lazy"><figcaption class="cap">Nearby users appear as dots. Tap a dot to choose who gets your request and what it says.</figcaption></figure>
+  <div class="pi">
+    <figure><div style="background:#0d1a10"><svg viewBox="0 0 262 200" role="img" aria-label="A sonar screen: rings, a sweeping beam and target dots"><rect width="262" height="200" fill="#0d1a10"/><g fill="none" stroke="#3fae5a" stroke-width="1.2" opacity=".8"><circle cx="131" cy="100" r="84"/><circle cx="131" cy="100" r="58"/><circle cx="131" cy="100" r="32"/><path d="M131 16v168M47 100h168"/></g><path d="M131 100 L203 57 A84 84 0 0 1 215 100 Z" fill="#7ee36f" opacity=".35"/><circle cx="181" cy="78" r="5" fill="#e4532c"/><circle cx="101" cy="130" r="4" fill="#e4532c"/><circle cx="153" cy="146" r="4" fill="#7ee36f"/><circle cx="93" cy="64" r="3.5" fill="#7ee36f"/></svg></div><span class="step">Inspiration</span><figcaption>Submarine sonar shows targets on a detection map. The app borrows the same idea.</figcaption></figure>
+    <figure><img src="IMG/radar-off.webp" alt="Radar screen in the app, before starting, with a Start button in the middle" loading="lazy"><span class="step">Start</span><figcaption>Press Start to turn on the radar and let the app use your location.</figcaption></figure>
+    <figure><img src="IMG/radar-on.webp" alt="Radar screen showing your avatar in the centre, orange dots for nearby users and a green scanning sector" loading="lazy"><span class="step">Find</span><figcaption>Nearby users appear as dots. Tap one to choose who gets your request and what it says.</figcaption></figure>
   </div>
   <div class="cards">
     <div><b>Never an exact location</b>The radar only gives a rough direction to nearby users. No precise position or path is shared.</div>
     <div><b>Your avatar, your call</b>Choose whether your profile picture shows on other people's radar.</div>
     <div><b>Set your range</b>Choose how far you can be seen, from 0 to 20 metres.</div>
-    <div><b>Case only</b>If you are in social mode but not using the radar, only the light on your case shows. You would rather people come and say hello.</div>
+    <div><b>Light only, no radar</b>You can turn on social mode without the radar. Then you do not show up on anyone's map. Only the light on your case tells people you are open to talk, and they can come over in person.</div>
   </div>
+  <figure><a href="IMG/prototype.webp" target="_blank" rel="noopener"><img src="IMG/prototype.webp" alt="App prototype: the radar screen where social mode turns on the light on the case, the messages page used when real-time notifications are off, and a pop-up on the phone home screen when they are on" loading="lazy"></a><figcaption class="cap">Turning on social mode in the app lights up the indicator on the case. With real-time notifications on, requests pop up like AirDrop; with them off, they wait on the message page. Click the image to see it full size.</figcaption></figure>
 </section>
 
 <section class="sec">
+  <h2 class="kicker">Technical Map</h2>
   <h3>How a song gets from one person to another</h3>
-  <div class="flow">
-    <div>
-      <h4>Find people</h4>
-      <ol><li>Turn on social mode</li><li>The device sends Bluetooth Low Energy (BLE) signals</li><li>Nearby devices pick them up</li><li>Their rough position and profile appear on the radar. You can hide personal info.</li></ol>
-      <p>Signal strength (RSSI), combined with the phone's gyroscope, estimates the distance and direction of nearby devices.</p>
-    </div>
-    <div>
-      <h4>Ask</h4>
-      <ol><li>User A sends a song-sharing request</li><li>User B agrees</li><li>The two phones connect directly over Bluetooth</li></ol>
-    </div>
-    <div>
-      <h4>Share</h4>
-      <ol><li>Send the song's details and link</li><li>Stream it through Spotify, YouTube Music and others</li><li>Play it in the app's web player, or open your own music app</li></ol>
-      <p>When B agrees, the app uses B's streaming login (an OAuth 2.0 token) to get the song's details and link, then passes them to A through a relay server.</p>
-    </div>
+  <div class="tmwrap"><svg class="tmap" viewBox="340 10 1490 625" role="img" aria-label="Technical flow: find people nearby over Bluetooth, send and accept a share request, connect, then stream the song"><defs><marker id="tmh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38373b"/></marker></defs><image href="IMG/tm-bt.webp" x="355" y="220" width="145" height="95"/><image href="IMG/tm-gyro.webp" x="828" y="362" width="134" height="118"/><path d="M505 108L528 138" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M560 220L586 250" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M628 333L652 362" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M737 366L822 228" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M925 232L962 276" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1036 366L1072 412" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1232 464L1300 464" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1375 410L1375 255" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1540 204L1592 204" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1669 155L1669 112" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1669 252L1669 312" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M662 452L560 530" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><circle cx="514" cy="65" r="36" fill="#eb653f"/><text x="514" y="73"><tspan x="514" dy="0">User Enables Social Mode</tspan></text><circle cx="565" cy="176" r="36" fill="#eb653f"/><text x="565" y="184"><tspan x="565" dy="0">Device Sends BLE Signals</tspan></text><circle cx="617" cy="289" r="36" fill="#eb653f"/><text x="617" y="284"><tspan x="617" dy="0">Nearby Devices</tspan><tspan x="617" dy="27">Scan BLE Signals</tspan></text><circle cx="671" cy="404" r="36" fill="#eb653f"/><text x="671" y="399"><tspan x="671" dy="0">Show User Relative Positions</tspan><tspan x="671" dy="27">& Profile on Radar</tspan></text><circle cx="519" cy="574" r="36" fill="#fcd832"/><text x="519" y="569"><tspan x="519" dy="0">User Can Hide Personal</tspan><tspan x="519" dy="27">Info If Needed</tspan></text><circle cx="877" cy="190" r="36" fill="#f98e8e"/><text x="877" y="185"><tspan x="877" dy="0">User A Sends Song</tspan><tspan x="877" dy="27">Share Request</tspan></text><circle cx="986" cy="319" r="36" fill="#f98e8e"/><text x="986" y="314"><tspan x="986" dy="0">User B Agrees With</tspan><tspan x="986" dy="27">Song Sharing</tspan></text><circle cx="1114" cy="458" r="36" fill="#f98e8e"/><text x="1114" y="453"><tspan x="1114" dy="0">Establish BLE P2P</tspan><tspan x="1114" dy="27">Connection</tspan></text><circle cx="1391" cy="465" r="36" fill="#b9e553"/><text x="1391" y="460"><tspan x="1391" dy="0">Transfer Song</tspan><tspan x="1391" dy="27">Metadata/Link</tspan></text><circle cx="1374" cy="193" r="36" fill="#b9e553"/><text x="1374" y="188"><tspan x="1374" dy="0">Stream via API</tspan><tspan x="1374" dy="27">(Spotify, YouTube Music…)</tspan></text><circle cx="1669" cy="200" r="36" fill="#b9e553"/><text x="1669" y="195"><tspan x="1669" dy="0">Send the Song</tspan><tspan x="1669" dy="27">to the App</tspan></text><circle cx="1695" cy="72" r="36" fill="#f4a970"/><text x="1695" y="67"><tspan x="1695" dy="0">Play the Song</tspan><tspan x="1695" dy="27">in a Web Player</tspan></text><circle cx="1667" cy="365" r="36" fill="#f4a970"/><text x="1667" y="360"><tspan x="1667" dy="0">Option to Use a</tspan><tspan x="1667" dy="27">Local Music App</tspan></text></svg></div>
+  <div class="tmnotes">
+    <div><h4>Bluetooth Low Energy</h4><p><b>BLE</b> is a low-power, short-range wireless technology, widely used in wearables, smart homes and IoT devices to exchange data and detect devices nearby.</p></div>
+    <div><h4>Finding direction</h4><p>Bluetooth <b>RSSI</b> (signal strength), combined with the phone's <b>built-in gyroscope</b>, estimates the distance and direction of nearby devices.</p></div>
+    <div><h4>Getting the song</h4><p>When User B taps "Agree", the app uses B's <b>OAuth 2.0 access token</b> to fetch the song's <b>metadata and streaming link</b> from the streaming service's API, then sends them to User A through a <b>relay server</b>. A can play it in a web player or open their own music app.</p></div>
   </div>
-</section>
-
-<section class="sec">
-  <h3>Modeling the case</h3>
-  <figure class="dark"><img src="IMG/modeling.webp" alt="Three renders of the case: front with a colourful screen and green light, front again, and the back with a charging port" loading="lazy"></figure>
-  <div class="grid2">
-    <ul class="feat">
-      <li><b>Click to wake</b>One click turns on the screen, a double click switches to social mode, and a press turns it off.</li>
-      <li><b>Click to accept</b>A sound plays when someone sends a sharing request. Click to accept and share the song.</li>
-      <li><b>Make the screen yours</b>Music visuals, album covers or your own content.</li>
-      <li><b>Charge on the go</b>The built-in power bank charges the screen and the headphones.</li>
-    </ul>
-    <figure class="dark"><img src="IMG/exploded.webp" alt="Exploded render of the case showing the screen layer and internal parts" loading="lazy"></figure>
-  </div>
-</section>
-
-<section class="sec">
-  <h3>The app prototype</h3>
-  <div class="phones">
-    <figure><img src="IMG/phone-radar.webp" alt="App radar screen with social mode, real-time notification and headphone setting buttons" loading="lazy"><figcaption><b>Radar</b>Turn on social mode here. The light on your case turns on at the same time.</figcaption></figure>
-    <figure><img src="IMG/phone-messages.webp" alt="Messages screen listing song-sharing requests with reply buttons" loading="lazy"><figcaption><b>Real-time notifications off</b>Requests wait on the app's message page.</figcaption></figure>
-    <figure><img src="IMG/phone-popup.webp" alt="Phone home screen with a song-sharing request popping up over the apps" loading="lazy"><figcaption><b>Real-time notifications on</b>Requests pop up on your phone, similar to AirDrop.</figcaption></figure>
-  </div>
-  <p>If someone moves out of Bluetooth range, you can no longer share songs with them, but the chat stays open.</p>
 </section>
 
 </article>
