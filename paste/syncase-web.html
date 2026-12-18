@@ -1,6 +1,6 @@
 <!-- Syncase web article for linzhigettingit.com (Squarespace).
      Source: the four poster images on the live page and the Figma file "Linzhi Portfolio" (page "music app").
-     Images: ./syncase/ — images are already pinned to jsDelivr (commit 1a5f88a).
+     Images: ./syncase/ — images are already pinned to jsDelivr (commit 8bd069e).
      The page uses TWO code blocks with the two existing Squarespace video blocks between them:
        code block 1 (styles + header)  →  video: scenario film  →  video: render loop  →  code block 2 (the article). -->
 <!-- ===== CODE BLOCK 1 ===== -->
@@ -142,6 +142,13 @@
 .syc .tmnotes h4{margin-bottom:8px}
 @media (max-width:760px){.syc .tmnotes{grid-template-columns:1fr}}
 
+.syc .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:22px}
+.syc .split p{max-width:none}
+.syc .split.venue{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center}
+.syc .split figure img{width:100%;max-width:781px;display:block}
+.syc .split figure,.syc .split figure a{background:none!important;padding:0!important}
+@media (max-width:760px){.syc .split,.syc .split.venue{grid-template-columns:1fr}}
+
 /* survey */
 .syc .charts{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);margin-top:26px}
 .syc .chart h4{margin-bottom:4px}
@@ -213,7 +220,7 @@
 
 <article class="syc">
 <header class="hero"><div class="poster">
-  <figure class="p-case"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/hero-case.webp" alt="3D render of the Syncase case: a molten chrome shell around a patterned screen, with a green indicator light"></figure>
+  <figure class="p-case"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/hero-case.webp" alt="3D render of the Syncase case: a molten chrome shell around a patterned screen, with a green indicator light"></figure>
   <div class="p-left">
     <div class="p-h">Syncase Background</div>
     <p>Headphones have become part of daily life, and I was always curious about what other people were listening to. Yet I always <span class="mark">hesitate to talk to people who are wearing headphones</span>. Do they put a psychological wall between us? To lower it, I designed a <span class="mark">hardware product paired with an app</span>.</p>
@@ -222,7 +229,7 @@
   <div class="p-label"><b>Syncase</b>Smart Social-Enabled Headphone Case<br>with embedded power bank</div>
   <i class="p-line" aria-hidden="true"></i>
   <ul class="p-keys"><li>Keywords:</li><li>Hardware-Software Synergy</li><li>Music Sharing</li><li>Social Interaction</li><li>Next-Gen Accessories</li></ul>
-  <figure class="p-hp"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/outcome-headphones.webp" alt="Over-ear headphones with the Syncase case clipped on, its clear shell around a colourful screen and a green light"></figure>
+  <figure class="p-hp"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/outcome-headphones.webp" alt="Over-ear headphones with the Syncase case clipped on, its clear shell around a colourful screen and a green light"></figure>
 </div></header>
 </article>
 
@@ -233,8 +240,10 @@
 
 <section class="sec">
   <h2 class="kicker">Background</h2>
+  <div class="split">
   <p class="lead">I feel incomplete when I leave home without headphones, and I am always curious about what other people are listening to. Yet I always <span class="mark">hesitate to talk to people who are wearing headphones</span> in public.</p>
   <p>Headphones and earbuds have become part of daily life. That made me wonder whether wearing them everywhere puts a psychological wall between us and the people around us. Syncase is my answer: a <span class="mark">hardware product paired with an app</span>, designed to lower that wall and make it easier to start a conversation.</p>
+  </div>
 </section>
 
 <section class="sec">
@@ -279,10 +288,10 @@
   <table class="cmp">
     <thead><tr><th>Product</th><th>What it lets you do</th></tr></thead>
     <tbody>
-      <tr><th><img class="appic" src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/app-spotify.webp" alt="">Spotify Jam</th><td>Friends who join can listen and add songs to the queue together. Starting a Jam needs Premium.</td></tr>
-      <tr><th><img class="appic" src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/app-miaoshi.webp" alt="">MiaoShi</th><td>Matches users by music taste so they can meet like-minded friends at offline events or swap playlists.</td></tr>
-      <tr><th><img class="appic" src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/app-musicmate.webp" alt="">Music Mate</th><td>Shows who is listening to the same song on a map, so you can find music lovers nearby.</td></tr>
-      <tr><th><img class="appic" src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/app-heifive.webp" alt="">Hei-Five</th><td>A share button that instantly sends a song, or builds a playlist, with someone who has the same device.</td></tr>
+      <tr><th><img class="appic" src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/app-spotify.webp" alt="">Spotify Jam</th><td>Friends who join can listen and add songs to the queue together. Starting a Jam needs Premium.</td></tr>
+      <tr><th><img class="appic" src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/app-miaoshi.webp" alt="">MiaoShi</th><td>Matches users by music taste so they can meet like-minded friends at offline events or swap playlists.</td></tr>
+      <tr><th><img class="appic" src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/app-musicmate.webp" alt="">Music Mate</th><td>Shows who is listening to the same song on a map, so you can find music lovers nearby.</td></tr>
+      <tr><th><img class="appic" src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/app-heifive.webp" alt="">Hei-Five</th><td>A share button that instantly sends a song, or builds a playlist, with someone who has the same device.</td></tr>
     </tbody>
   </table>
   <p class="note">People clearly want <b>personal, social connections built on shared music taste</b>. There is room for a product that helps them connect <b>offline</b>, in places like concerts and public spaces.</p>
@@ -335,8 +344,10 @@
 <section class="sec">
   <h2 class="kicker">Target Venue</h2>
   <h3>Two strangers on a subway car</h3>
+  <div class="split venue">
   <p>Two strangers sit across from each other, both wearing headphones. One wonders what the other is listening to but feels too embarrassed to ask. The other would like to talk, but worries about being rude. Syncase is designed for this moment.</p>
-  <figure><a href="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/target-venue.webp" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/target-venue.webp" alt="Photo of a subway car with two passengers in headphones and their thoughts: I wonder what he is listening to, but it is so embarrassing to ask; How should I approach her? What if she does not want to be disturbed?" loading="lazy"></a></figure>
+  <figure><a href="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/target-venue.webp" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/target-venue.webp" alt="Photo of a subway car with two passengers in headphones and their thoughts: I wonder what he is listening to, but it is so embarrassing to ask; How should I approach her? What if she does not want to be disturbed?" loading="lazy"></a></figure>
+  </div>
 </section>
 
 <section class="sec">
@@ -362,7 +373,7 @@
   <h3>The case becomes a signal</h3>
   <p>Syncase is a smart headphone case with a built-in power bank. It clips onto the headphones, so the people around you can see it.</p>
   <div class="grid2">
-    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/sketch.webp" alt="Concept sketch on a photo of headphones: a case with an LCD screen, labelled change social status and share music with one click" loading="lazy"><figcaption class="cap">The first concept sketch.</figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/sketch.webp" alt="Concept sketch on a photo of headphones: a case with an LCD screen, labelled change social status and share music with one click" loading="lazy"><figcaption class="cap">The first concept sketch.</figcaption></figure>
     <ul class="feat">
       <li><b>A screen others can see</b>Shows album covers, music visuals or your own content, set in the app.</li>
       <li><b>A social status light</b>When social mode is on, the indicator lights up. Others can tell you are open to being approached.</li>
@@ -376,16 +387,16 @@
   <h2 class="kicker">Prototype</h2>
   <h3>Hardware: the case</h3>
   <div class="modrow">
-    <figure class="dark"><a href="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/modeling-notes.webp" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/modeling-notes.webp" alt="Three renders of the case with notes: the LED screen can be customised in the app; one click turns the screen on, a double click switches to social mode, a press turns it off; click to approve a music-sharing request; the built-in power bank charges the screen and headphones" loading="lazy"></a></figure>
-    <figure class="dark"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/exploded.webp" alt="Exploded render of the case showing the screen layer and internal parts" loading="lazy"></figure>
+    <figure class="dark"><a href="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/modeling-notes.webp" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/modeling-notes.webp" alt="Three renders of the case with notes: the LED screen can be customised in the app; one click turns the screen on, a double click switches to social mode, a press turns it off; click to approve a music-sharing request; the built-in power bank charges the screen and headphones" loading="lazy"></a></figure>
+    <figure class="dark"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/exploded.webp" alt="Exploded render of the case showing the screen layer and internal parts" loading="lazy"></figure>
   </div>
   <p class="cap">Left: the case from the front, side and back, with how each part works. Right: an exploded view of the screen and internal parts.</p>
   <h3 class="part">Software: a radar for people nearby, inspired by sonar</h3>
   <p>The app shows other Syncase users around you, so you can reach out without interrupting their music.</p>
   <div class="pi">
     <figure><div style="background:#0d1a10"><svg viewBox="0 0 262 200" role="img" aria-label="A sonar screen: rings, a sweeping beam and target dots"><rect width="262" height="200" fill="#0d1a10"/><g fill="none" stroke="#3fae5a" stroke-width="1.2" opacity=".8"><circle cx="131" cy="100" r="84"/><circle cx="131" cy="100" r="58"/><circle cx="131" cy="100" r="32"/><path d="M131 16v168M47 100h168"/></g><path d="M131 100 L203 57 A84 84 0 0 1 215 100 Z" fill="#7ee36f" opacity=".35"/><circle cx="181" cy="78" r="5" fill="#e4532c"/><circle cx="101" cy="130" r="4" fill="#e4532c"/><circle cx="153" cy="146" r="4" fill="#7ee36f"/><circle cx="93" cy="64" r="3.5" fill="#7ee36f"/></svg></div><span class="step">Inspiration</span><figcaption>Submarine sonar shows targets on a detection map. The app borrows the same idea.</figcaption></figure>
-    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/radar-off.webp" alt="Radar screen in the app, before starting, with a Start button in the middle" loading="lazy"><span class="step">Start</span><figcaption>Press Start to turn on the radar and let the app use your location.</figcaption></figure>
-    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/radar-on.webp" alt="Radar screen showing your avatar in the centre, orange dots for nearby users and a green scanning sector" loading="lazy"><span class="step">Find</span><figcaption>Nearby users appear as dots. Tap one to choose who gets your request and what it says.</figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/radar-off.webp" alt="Radar screen in the app, before starting, with a Start button in the middle" loading="lazy"><span class="step">Start</span><figcaption>Press Start to turn on the radar and let the app use your location.</figcaption></figure>
+    <figure><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/radar-on.webp" alt="Radar screen showing your avatar in the centre, orange dots for nearby users and a green scanning sector" loading="lazy"><span class="step">Find</span><figcaption>Nearby users appear as dots. Tap one to choose who gets your request and what it says.</figcaption></figure>
   </div>
   <div class="cards">
     <div><b>Never an exact location</b>The radar only gives a rough direction to nearby users. No precise position or path is shared.</div>
@@ -393,13 +404,13 @@
     <div><b>Set your range</b>Choose how far you can be seen, from 0 to 20 metres.</div>
     <div><b>Light only, no radar</b>You can turn on social mode without the radar. Then you do not show up on anyone's map. Only the light on your case tells people you are open to talk, and they can come over in person.</div>
   </div>
-  <figure><a href="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/prototype.webp" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/prototype.webp" alt="App prototype: the radar screen where social mode turns on the light on the case, the messages page used when real-time notifications are off, and a pop-up on the phone home screen when they are on" loading="lazy"></a><figcaption class="cap">Turning on social mode in the app lights up the indicator on the case. With real-time notifications on, requests pop up like AirDrop; with them off, they wait on the message page. Click the image to see it full size.</figcaption></figure>
+  <figure><a href="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/prototype.webp" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/prototype.webp" alt="App prototype: the radar screen where social mode turns on the light on the case, the messages page used when real-time notifications are off, and a pop-up on the phone home screen when they are on" loading="lazy"></a><figcaption class="cap">Turning on social mode in the app lights up the indicator on the case. With real-time notifications on, requests pop up like AirDrop; with them off, they wait on the message page. Click the image to see it full size.</figcaption></figure>
 </section>
 
 <section class="sec">
   <h2 class="kicker">Technical Map</h2>
   <h3>How a song gets from one person to another</h3>
-  <div class="tmwrap"><svg class="tmap" viewBox="340 10 1490 625" role="img" aria-label="Technical flow: find people nearby over Bluetooth, send and accept a share request, connect, then stream the song"><defs><marker id="tmh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38373b"/></marker></defs><image href="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/tm-bt.webp" x="355" y="220" width="145" height="95"/><image href="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@1a5f88acc8050c60a90925e534767ee73d868c20/syncase/tm-gyro.webp" x="828" y="362" width="134" height="118"/><path d="M505 108L528 138" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M560 220L586 250" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M628 333L652 362" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M737 366L822 228" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M925 232L962 276" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1036 366L1072 412" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1232 464L1300 464" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1375 410L1375 255" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1540 204L1592 204" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1669 155L1669 112" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1669 252L1669 312" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M662 452L560 530" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><circle cx="514" cy="65" r="36" fill="#eb653f"/><text x="514" y="73"><tspan x="514" dy="0">User Enables Social Mode</tspan></text><circle cx="565" cy="176" r="36" fill="#eb653f"/><text x="565" y="184"><tspan x="565" dy="0">Device Sends BLE Signals</tspan></text><circle cx="617" cy="289" r="36" fill="#eb653f"/><text x="617" y="284"><tspan x="617" dy="0">Nearby Devices</tspan><tspan x="617" dy="27">Scan BLE Signals</tspan></text><circle cx="671" cy="404" r="36" fill="#eb653f"/><text x="671" y="399"><tspan x="671" dy="0">Show User Relative Positions</tspan><tspan x="671" dy="27">& Profile on Radar</tspan></text><circle cx="519" cy="574" r="36" fill="#fcd832"/><text x="519" y="569"><tspan x="519" dy="0">User Can Hide Personal</tspan><tspan x="519" dy="27">Info If Needed</tspan></text><circle cx="877" cy="190" r="36" fill="#f98e8e"/><text x="877" y="185"><tspan x="877" dy="0">User A Sends Song</tspan><tspan x="877" dy="27">Share Request</tspan></text><circle cx="986" cy="319" r="36" fill="#f98e8e"/><text x="986" y="314"><tspan x="986" dy="0">User B Agrees With</tspan><tspan x="986" dy="27">Song Sharing</tspan></text><circle cx="1114" cy="458" r="36" fill="#f98e8e"/><text x="1114" y="453"><tspan x="1114" dy="0">Establish BLE P2P</tspan><tspan x="1114" dy="27">Connection</tspan></text><circle cx="1391" cy="465" r="36" fill="#b9e553"/><text x="1391" y="460"><tspan x="1391" dy="0">Transfer Song</tspan><tspan x="1391" dy="27">Metadata/Link</tspan></text><circle cx="1374" cy="193" r="36" fill="#b9e553"/><text x="1374" y="188"><tspan x="1374" dy="0">Stream via API</tspan><tspan x="1374" dy="27">(Spotify, YouTube Music…)</tspan></text><circle cx="1669" cy="200" r="36" fill="#b9e553"/><text x="1669" y="195"><tspan x="1669" dy="0">Send the Song</tspan><tspan x="1669" dy="27">to the App</tspan></text><circle cx="1695" cy="72" r="36" fill="#f4a970"/><text x="1695" y="67"><tspan x="1695" dy="0">Play the Song</tspan><tspan x="1695" dy="27">in a Web Player</tspan></text><circle cx="1667" cy="365" r="36" fill="#f4a970"/><text x="1667" y="360"><tspan x="1667" dy="0">Option to Use a</tspan><tspan x="1667" dy="27">Local Music App</tspan></text></svg></div>
+  <div class="tmwrap"><svg class="tmap" viewBox="340 10 1490 625" role="img" aria-label="Technical flow: find people nearby over Bluetooth, send and accept a share request, connect, then stream the song"><defs><marker id="tmh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38373b"/></marker></defs><image href="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/tm-bt.webp" x="355" y="220" width="145" height="95"/><image href="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@8bd069e4d679d7c7efb539a25cb518bc1935fe13/syncase/tm-gyro.webp" x="828" y="362" width="134" height="118"/><path d="M505 108L528 138" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M560 220L586 250" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M628 333L652 362" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M737 366L822 228" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M925 232L962 276" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1036 366L1072 412" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1232 464L1300 464" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1375 410L1375 255" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1540 204L1592 204" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1669 155L1669 112" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M1669 252L1669 312" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><path d="M662 452L560 530" stroke="#38373b" stroke-width="2.2" marker-end="url(#tmh)"/><circle cx="514" cy="65" r="36" fill="#eb653f"/><text x="514" y="73"><tspan x="514" dy="0">User Enables Social Mode</tspan></text><circle cx="565" cy="176" r="36" fill="#eb653f"/><text x="565" y="184"><tspan x="565" dy="0">Device Sends BLE Signals</tspan></text><circle cx="617" cy="289" r="36" fill="#eb653f"/><text x="617" y="284"><tspan x="617" dy="0">Nearby Devices</tspan><tspan x="617" dy="27">Scan BLE Signals</tspan></text><circle cx="671" cy="404" r="36" fill="#eb653f"/><text x="671" y="399"><tspan x="671" dy="0">Show User Relative Positions</tspan><tspan x="671" dy="27">& Profile on Radar</tspan></text><circle cx="519" cy="574" r="36" fill="#fcd832"/><text x="519" y="569"><tspan x="519" dy="0">User Can Hide Personal</tspan><tspan x="519" dy="27">Info If Needed</tspan></text><circle cx="877" cy="190" r="36" fill="#f98e8e"/><text x="877" y="185"><tspan x="877" dy="0">User A Sends Song</tspan><tspan x="877" dy="27">Share Request</tspan></text><circle cx="986" cy="319" r="36" fill="#f98e8e"/><text x="986" y="314"><tspan x="986" dy="0">User B Agrees With</tspan><tspan x="986" dy="27">Song Sharing</tspan></text><circle cx="1114" cy="458" r="36" fill="#f98e8e"/><text x="1114" y="453"><tspan x="1114" dy="0">Establish BLE P2P</tspan><tspan x="1114" dy="27">Connection</tspan></text><circle cx="1391" cy="465" r="36" fill="#b9e553"/><text x="1391" y="460"><tspan x="1391" dy="0">Transfer Song</tspan><tspan x="1391" dy="27">Metadata/Link</tspan></text><circle cx="1374" cy="193" r="36" fill="#b9e553"/><text x="1374" y="188"><tspan x="1374" dy="0">Stream via API</tspan><tspan x="1374" dy="27">(Spotify, YouTube Music…)</tspan></text><circle cx="1669" cy="200" r="36" fill="#b9e553"/><text x="1669" y="195"><tspan x="1669" dy="0">Send the Song</tspan><tspan x="1669" dy="27">to the App</tspan></text><circle cx="1695" cy="72" r="36" fill="#f4a970"/><text x="1695" y="67"><tspan x="1695" dy="0">Play the Song</tspan><tspan x="1695" dy="27">in a Web Player</tspan></text><circle cx="1667" cy="365" r="36" fill="#f4a970"/><text x="1667" y="360"><tspan x="1667" dy="0">Option to Use a</tspan><tspan x="1667" dy="27">Local Music App</tspan></text></svg></div>
   <div class="tmnotes">
     <div><h4>Bluetooth Low Energy</h4><p><b>BLE</b> is a low-power, short-range wireless technology, widely used in wearables, smart homes and IoT devices to exchange data and detect devices nearby.</p></div>
     <div><h4>Finding direction</h4><p>Bluetooth <b>RSSI</b> (signal strength), combined with the phone's <b>built-in gyroscope</b>, estimates the distance and direction of nearby devices.</p></div>
