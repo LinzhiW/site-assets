@@ -142,6 +142,13 @@
 .syc .tmnotes h4{margin-bottom:8px}
 @media (max-width:760px){.syc .tmnotes{grid-template-columns:1fr}}
 
+.syc .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:22px}
+.syc .split p{max-width:none}
+.syc .split.venue{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center}
+.syc .split figure img{width:100%;max-width:781px;display:block}
+.syc .split figure,.syc .split figure a{background:none!important;padding:0!important}
+@media (max-width:760px){.syc .split,.syc .split.venue{grid-template-columns:1fr}}
+
 /* survey */
 .syc .charts{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);margin-top:26px}
 .syc .chart h4{margin-bottom:4px}
@@ -233,8 +240,10 @@
 
 <section class="sec">
   <h2 class="kicker">Background</h2>
+  <div class="split">
   <p class="lead">I feel incomplete when I leave home without headphones, and I am always curious about what other people are listening to. Yet I always <span class="mark">hesitate to talk to people who are wearing headphones</span> in public.</p>
   <p>Headphones and earbuds have become part of daily life. That made me wonder whether wearing them everywhere puts a psychological wall between us and the people around us. Syncase is my answer: a <span class="mark">hardware product paired with an app</span>, designed to lower that wall and make it easier to start a conversation.</p>
+  </div>
 </section>
 
 <section class="sec">
@@ -335,8 +344,10 @@
 <section class="sec">
   <h2 class="kicker">Target Venue</h2>
   <h3>Two strangers on a subway car</h3>
+  <div class="split venue">
   <p>Two strangers sit across from each other, both wearing headphones. One wonders what the other is listening to but feels too embarrassed to ask. The other would like to talk, but worries about being rude. Syncase is designed for this moment.</p>
   <figure><a href="IMG/target-venue.webp" target="_blank" rel="noopener"><img src="IMG/target-venue.webp" alt="Photo of a subway car with two passengers in headphones and their thoughts: I wonder what he is listening to, but it is so embarrassing to ask; How should I approach her? What if she does not want to be disturbed?" loading="lazy"></a></figure>
+  </div>
 </section>
 
 <section class="sec">
