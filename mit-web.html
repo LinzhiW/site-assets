@@ -75,18 +75,22 @@
  .mitw .guide,.mitw .cards,.mitw .second{grid-template-columns:1fr}
  .mitw .guide>li,.mitw .others li{grid-template-columns:1fr;gap:4px}
 }
+.mitw .others.next b{font-weight:600}
+@media(min-width:761px){.mitw .others.next li{grid-template-columns:340px 1fr}}
+.mitw .more{margin-top:22px;font-size:14px}
+.mitw .more a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 
 <article class="mitw">
 
-<ul class="kit" aria-label="What I study"><li><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@fb2e67b5ba3897587ba003cd0230f5f40232dd05/mit/line-ring.png" alt="Line drawing of the Gemtronic ring" loading="lazy"><b>Wearability</b><span><i>Gemtronic</i>: physical computing, embedded programming, PCB integration</span></li><li><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@fb2e67b5ba3897587ba003cd0230f5f40232dd05/mit/line-glasses.png" alt="Line drawing of the Momentum OS smart glasses" loading="lazy"><b>Cognition</b><span><i>Momentum OS</i>: computer vision, spatial anchoring, LLM agents</span></li><li><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@fb2e67b5ba3897587ba003cd0230f5f40232dd05/mit/line-wardrobe.png" alt="Line drawing of the Fitcast screen beside a wardrobe" loading="lazy"><b>Agency</b><span><i>Fitcast</i>: deep learning, computer vision, feedback-driven personalization</span></li><li><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@fb2e67b5ba3897587ba003cd0230f5f40232dd05/mit/line-vr.png" alt="Line drawing of a VR headset" loading="lazy"><b>Empathy</b><span><i>Feeling Invisible</i>: XR, LLM characters, social VR</span></li><li><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@fb2e67b5ba3897587ba003cd0230f5f40232dd05/mit/line-headphones.png" alt="Line drawing of the Syncase headphones" loading="lazy"><b>Connection</b><span><i>Syncase</i>: hardware–software concept, interface design, interaction design</span></li></ul>
+<ul class="kit" aria-label="What I study"><li><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@fb2e67b5ba3897587ba003cd0230f5f40232dd05/mit/line-ring.png" alt="Line drawing of the Gemtronic ring" loading="lazy"><b>Wearability</b><span><i>Gemtronic</i>: physical computing, embedded programming, PCB integration</span></li><li><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@fb2e67b5ba3897587ba003cd0230f5f40232dd05/mit/line-glasses.png" alt="Line drawing of the Momentum OS smart glasses" loading="lazy"><b>Cognition</b><span><i>Momentum OS</i>: computer vision, spatial anchoring, LLM agents</span></li><li><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@fb2e67b5ba3897587ba003cd0230f5f40232dd05/mit/line-wardrobe.png" alt="Line drawing of the Fitcast screen beside a wardrobe" loading="lazy"><b>Agency</b><span><i>Fitcast</i>: deep learning, computer vision, feedback-driven personalization</span></li><li><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@fb2e67b5ba3897587ba003cd0230f5f40232dd05/mit/line-vr.png" alt="Line drawing of a VR headset" loading="lazy"><b>Empathy</b><span><i>Feeling Invisible</i>: XR, LLM-driven characters, social VR</span></li><li><img src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@fb2e67b5ba3897587ba003cd0230f5f40232dd05/mit/line-headphones.png" alt="Line drawing of the Syncase headphones" loading="lazy"><b>Connection</b><span><i>Syncase</i>: hardware–software concept, BLE proximity sensing, social interaction</span></li></ul>
 
 <section class="sec">
   <p class="label">Research groups</p>
   <p class="opening">My research focuses on cognitive augmentation through AI, spatial computing and wearable technology, starting from the body and the everyday objects people already live with.</p>
   <ul class="guide">
-    <li><b>Tangible Media<span>Prof. Hiroshi Ishii</span></b><div><p>I use <strong>physical form</strong> as a way into how people live with technology. Through a ring that wears its screen as a gem, I investigate technology adoption, device fatigue, long-term wearability, and the <strong>emotional and social expression</strong> people attach to jewelry. I bring the same approach to a wardrobe and a pair of glasses, objects people already reach for every day. The same question extends to <strong>how people meet each other</strong>: in a VRChat world, LLM-driven characters built from real interviews let players encounter lives they would otherwise never hear.</p></div></li>
-    <li><b>Responsive Environments<span>Prof. Joseph A. Paradiso</span></b><div><p>I build systems that use <strong>sensing and context</strong> to understand what is happening around a person and <strong>respond at the right moment</strong>. Glasses read objects and hand movements so an LLM knows when to offer the next small step; a ring turns motion and sound on the body into gesture and play; a wardrobe screen reads garments with a vision model. In VRChat, we rebuilt real shelters and parks so that the place itself, not just the dialogue, <strong>mediates how players perceive</strong> the people they meet.</p></div></li>
+    <li><b>Tangible Media<span>Prof. Hiroshi Ishii</span></b><div><p>I use <strong>physical form</strong> as a way into how people live with technology. Through a ring that wears its screen as a gem, I investigate technology adoption, device fatigue, long-term wearability, and the <strong>emotional and social expression</strong> people attach to jewelry. I bring the same approach to a wardrobe and a pair of glasses, objects people already reach for every day. The same question extends to <strong>how people meet each other</strong>. Headphones close people off from those around them; Syncase asks how the same object could open a new way to connect. In a VRChat world, LLM-driven characters built from real interviews tell stories players rarely hear.</p></div></li>
+    <li><b>Responsive Environments<span>Prof. Joseph A. Paradiso</span></b><div><p>I build systems that use <strong>sensing and context</strong> to understand what is happening around a person and <strong>respond at the right moment</strong>. A smart-glasses prototype reads objects and hand movements to offer the next small step; a ring turns motion and sound on the body into gesture and play; a wardrobe screen reads garments with a vision model. In VRChat, we rebuilt real shelters and parks so that the place itself, not just the dialogue, can shape <strong>how players perceive</strong> the people they meet.</p></div></li>
     <li><b>Critical Matter<span>Prof. Behnaz Farahi</span></b><div><p>Trained in fashion design, I start from what it means to <strong>wear something on the body</strong>. I ask <strong>why people take devices off but keep jewelry on</strong>; whether rewarding someone for following an AI's suggested next step helps an adult with ADHD start a task, or quietly takes the decision away from them; and whether LLM-driven NPCs built from interviews can build empathy for homeless people without speaking over them or turning them into stereotypes. I design on-body and AI-assisted systems that leave room for personal expression and <strong>agency</strong>.</p></div></li>
   </ul>
 </section>
@@ -97,58 +101,57 @@
     <a class="card" id="gemtronic" href="https://www.linzhigettingit.com/projects/gemtronic-a-smart-ring-that-wears-its-screen-like-a-gem" target="_blank" rel="noopener">
       <figure><img src="https://images.squarespace-cdn.com/content/v1/69129dce529ed9368b97224c/1792915943317-EW5V7BH8ZE4APVXCQ9VB/gemtronic-cover.png?format=1000w" alt="Gemtronic ring worn on a hand"></figure>
       <h3>Gemtronic</h3>
-      <p class="what">A smart ring whose stone is a round screen. I built it, then used it to study what keeps a wearable on the body: expert interviews, 40 try-ons and a design workshop with a blind vote.</p>
-      <div class="tags"><span class="pub">1st place, Tripothon physical design track</span><span>Wearable hardware</span><span>Embedded firmware</span><span>Research through design</span><span class="lens">Physical form</span><span class="lens">Body and agency</span></div>
+      <p class="what">A smart ring that wears its round screen like a gem. It is a starting point for asking what makes technology worth wearing every day, through expert conversations, try-ons at a hackathon and a design workshop.</p>
+      <div class="tags"><span class="pub">1st place, Tripothon physical design track</span><span>Physical computing</span><span>Embedded programming</span><span>PCB integration</span></div>
       <p class="why">A screen worn as jewelry: self-expression, and sensing in a ring-sized space.</p>
     </a>
     <a class="card" id="momentum" href="https://www.linzhigettingit.com/projects/Blog%20Post%20Title%20One-3zaa9-zlxng-67tfc-76n6z" target="_blank" rel="noopener">
       <figure><img src="https://images.squarespace-cdn.com/content/v1/69129dce529ed9368b97224c/1797100901034-G9H3GGX535KOA05FM2RX/Momentum-OS-Cover-v2.png?format=1000w" alt="Momentum OS public exhibit booth"></figure>
       <h3>Momentum OS</h3>
-      <p class="what">A smart-glasses system that helps adults with ADHD start tasks. Everyday objects trigger one small step at a time. Built from a 124-person survey and a 40-person co-design workshop, tested at a public exhibit.</p>
-      <div class="tags"><span>Smart glasses</span><span>Computer vision + LLM</span><span>ADHD</span><span class="lens">Sensing and context</span><span class="lens">Body and agency</span></div>
-      <p class="why">Everyday objects as triggers, a camera-and-LLM pipeline on the body, and an honest look at the cost to autonomy.</p>
+      <p class="what">A smart-glasses concept that supports adults with ADHD in starting tasks, using everyday objects as cues for one small step at a time. Informed by a 124-person survey and a 40-person co-design workshop. The prototype simulates the glasses with a webcam and was shown at a public exhibit.</p>
+      <div class="tags"><span>Computer vision</span><span>Spatial anchoring</span><span>LLM agents</span></div>
+      <p class="why">Everyday objects as cues for action, and the question of when AI guidance starts to take autonomy away.</p>
     </a>
     <a class="card" id="fitcast" href="https://www.linzhigettingit.com/projects/fitcast-a-wardrobe-screen-that-dresses-you-for-the-weather-with-a-deep-learning-model-that-sees-how-warm-your-clothes-are" target="_blank" rel="noopener">
       <figure><img src="https://images.squarespace-cdn.com/content/v1/69129dce529ed9368b97224c/1796857143614-B367CVK6V6FZ2QML6V1F/fitcast-cover.jpg?format=1000w" alt="Fitcast screen beside a wardrobe"></figure>
       <h3>Fitcast</h3>
-      <p class="what">A screen beside the wardrobe that dresses you for the weather from clothes you own. I trained a vision model on 89,000 garment photos to read a garment's warmth from one photo; it beats two large cloud models on my standard. Users correct its picks from their phone, and that feedback recalibrates the model to them.</p>
-      <div class="tags"><span>Ambient screen</span><span>Deep learning</span><span>Textiles</span><span class="lens">Physical form</span><span class="lens">Sensing and context</span></div>
+      <p class="what">A screen beside the wardrobe that suggests outfits for the weather from clothes you own. To estimate a garment's warmth from one photo, I trained a classifier on top of pretrained vision models with about 89,000 product photos. Feedback on feeling cold or hot adjusts the suggestions to each person.</p>
+      <div class="tags"><span>Deep learning</span><span>Computer vision</span><span>Feedback-driven personalization</span></div>
       <p class="why">Computation inside a daily ritual: a wardrobe screen and a vision model that reads fabric.</p>
     </a>
     <a class="card" id="feeling" href="https://www.linzhigettingit.com/projects/Blog%20Post%20Title%20One-3zaa9-zlxng-67tfc-76n6z-f6we6" target="_blank" rel="noopener">
       <figure><img src="https://images.squarespace-cdn.com/content/v1/69129dce529ed9368b97224c/1771647244522-NIBBA046LIRL2MEICW0N/Cover.png?format=1000w" alt="An NPC sitting on a bench in a VR game"></figure>
       <h3>Feeling Invisible</h3>
-      <p class="what">A VRChat game with LLM characters built from interviews with homeless people. In a 20-person study, players' understanding and empathy rose significantly.</p>
-      <div class="tags"><span class="pub">ACM GoodIT 2025, co-first author</span><span>VR</span><span>LLM characters</span><span>Field study</span><span class="lens">Sensing and context</span><span class="lens">Body and agency</span></div>
-      <p class="why">LLM characters in VR that mediate how people see each other, built with the community they describe.</p>
+      <p class="what">A VRChat game where players talk with three LLM-driven characters based on interviews with homeless people. The study looks at how these conversations affect players' empathy and understanding of homelessness.</p>
+      <div class="tags"><span class="pub">ACM GoodIT 2025, co-first author</span><span>XR</span><span>LLM-driven characters</span><span>Social VR</span></div>
+      <p class="why">Asks whether an LLM can carry people's stories without turning them into stereotypes.</p>
     </a>
     <a class="card" id="syncase" href="https://www.linzhigettingit.com/projects/Blog%20Post%20Title%20One-3zaa9-zlxng-67tfc-76n6z-zaaer-dawnz" target="_blank" rel="noopener">
       <figure><img src="https://images.squarespace-cdn.com/content/v1/69129dce529ed9368b97224c/1771648373804-7VG5IOD0PYJ68O5X8HZJ/about+me%2B+%E7%9B%AE%E5%BD%95.png?format=1000w" alt="Syncase concept sketch: a headphone case with a round screen"></figure>
       <h3>Syncase</h3>
-      <p class="what">Headphones make people harder to approach. Syncase turns the headphone case into an expressive interface: it quietly shows what its owner is listening to and gives others an opening to start a conversation. A hardware–software concept with a companion app, shaped by a 59-person survey and 6 interviews.</p>
-      <div class="tags"><span>Hardware–software concept</span><span>Social interaction</span><span class="lens">Physical form</span><span class="lens">Sensing and context</span></div>
-      <p class="why">92% were curious what others were listening to; 70% wanted a polite way to approach.</p>
+      <p class="what">A concept for a headphone case and companion app that turn headphones from a barrier into a way to connect. The case shows what its owner is listening to, and a light signals that they are open to talk. In the app, a Bluetooth radar shows who is nearby, and music is shared only when both people agree.</p>
+      <div class="tags"><span>Hardware–software concept</span><span>BLE proximity sensing</span><span>Social interaction</span></div>
+      <p class="why">Informed by a survey of 59 people and 6 interviews: 70% wanted a more polite way to approach someone wearing headphones.</p>
     </a>
     <a class="card" id="annotation" href="https://www.linzhigettingit.com/projects/2qw2zdzr1jauvnpl254xnwn5pdh4wo" target="_blank" rel="noopener">
       <figure><img src="https://images.squarespace-cdn.com/content/v1/69129dce529ed9368b97224c/1789972716085-MDGMOZXXHARQ6P0PI7HB/ScreenShot_2026-09-21_023818_032.png?format=1000w" alt="Side threads opened from highlighted phrases in an AI chat"></figure>
       <h3>LLM Annotation Interface</h3>
-      <p class="what">AI chat is linear; thinking branches. Select any phrase in an answer to open a side thread beside it, and branch again from there. Built after interviewing 12 people; working prototype on the Gemini API.</p>
-      <div class="tags"><span class="pub">Best Product, NYU PM Boot Camp</span><span>Human-AI interaction</span><span>Interviews</span><span>Working prototype</span><span class="lens">Body and agency</span></div>
-      <p class="why">A different relationship between a person and an AI: thinking that branches instead of following a single thread.</p>
+      <p class="what">An interface experiment built on a web prototype that recreates the Gemini interface. Select any phrase in an answer to open a side thread beside it, and branch again from there. Informed by interviews with 12 people.</p>
+      <div class="tags"><span class="pub">Best Product Award, NYU PM Boot Camp</span><span>Human–AI interaction</span><span>Interface design</span><span>Branching dialogue</span></div>
+      <p class="why">Asks how an AI interface can support thinking that branches.</p>
     </a>
   </div>
 
 </section>
 
 <section class="sec">
-  <p class="label">Other work</p>
-  <ul class="others">
-    <!-- Keep only the ones you want. Each opens in a new tab. -->
-    <li><a href="https://www.linzhigettingit.com/projects/9bo1h8k58igieers5lx6s5j6lzknlj" target="_blank" rel="noopener">Chaperone</a><span>A desktop app that lets non-coders run AI agents as an engineering team.</span></li>
-    <li><a href="https://www.linzhigettingit.com/projects/phrasewise" target="_blank" rel="noopener">Phrasewise</a><span>A language notebook that turns your saved words into gentle review.</span></li>
-    <li><a href="https://www.linzhigettingit.com/projects/Blog%20Post%20Title%20One-3zaa9-zlxng-67tfc-76n6z-b7wkh" target="_blank" rel="noopener">Pulsar</a><span>Fashion shopping with VR fitting and avatars.</span></li>
-    <li><a href="https://www.linzhigettingit.com/zombie-detail" target="_blank" rel="noopener">Digital Double</a><span>A short film made from photogrammetry scans in Unreal Engine.</span></li>
+  <p class="label">What I want to build next</p>
+  <ul class="others next">
+    <li><b>A mood ring that learns from its wearer</b><span>The ring guesses, the wearer corrects it, and only the wearer decides who sees the mood.</span></li>
+    <li><b>Wearables that work together</b><span>Glasses, a ring and earbuds worn as a necklace, each doing what suits its place on the body.</span></li>
+    <li><b>A personal agent for getting dressed</b><span>Fitcast, taken further: it learns from the clothes someone owns and how warm they felt each day.</span></li>
   </ul>
+  <p class="more">More work: <a href="https://www.linzhigettingit.com/craft-fabrication" target="_blank" rel="noopener">Craft &amp; Fabrication</a>, <a href="https://www.linzhigettingit.com/projects/9bo1h8k58igieers5lx6s5j6lzknlj" target="_blank" rel="noopener">Chaperone</a>, <a href="https://www.linzhigettingit.com/projects/phrasewise" target="_blank" rel="noopener">Phrasewise</a></p>
 </section>
 
 </article>
