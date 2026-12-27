@@ -17,12 +17,12 @@
 .fiw .cap{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:10px}
 .fiw .grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);align-items:center}
 
-.fiw .hero{display:grid;grid-template-columns:1.1fr .9fr;background:var(--ink);color:#fff}
-.fiw .hero-text{padding:clamp(28px,4.5vw,56px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
-.fiw .hero-name{font:800 clamp(42px,7.4vw,92px)/.92 Montserrat,sans-serif;letter-spacing:-.04em}
-.fiw .hero-line{font:700 clamp(20px,2.3vw,27px)/1.22 Montserrat,sans-serif;color:#e0a65c;max-width:24ch}
+.fiw .hero{background:var(--ink);color:#fff}
+.fiw .hero-banner{display:block;width:100%;height:auto}
+.fiw .hero-text{padding:clamp(24px,3.4vw,40px) clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px clamp(24px,4vw,52px);align-items:start}
+.fiw .hero-line{font:700 clamp(19px,2vw,25px)/1.28 Montserrat,sans-serif;color:#e0a65c}
 .fiw .hero p{color:#d8d6d0}
-.fiw .hero-img{min-height:440px;background:#333 url('https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@030e8fc37fd590e95686067d120559284504dc87/feeling-invisible/hero.webp') center 30%/cover no-repeat}
+.fiw .hero-foot{grid-column:1/-1}
 .fiw .facts{display:flex;flex-wrap:wrap;gap:8px}
 .fiw .facts span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;font-size:13.5px;color:#eee}
 .fiw .facts span.pub{background:#e0a65c;border-color:#e0a65c;color:var(--ink);font-weight:600}
@@ -64,8 +64,7 @@
 .fiw .team div.me b{color:#fff}
 
 @media (max-width:760px){
- .fiw .hero,.fiw .grid2,.fiw .rq{grid-template-columns:1fr}
- .fiw .hero-img{min-height:340px;order:-1}
+ .fiw .hero-text,.fiw .grid2,.fiw .rq{grid-template-columns:1fr}
  .fiw .rq div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
  .fiw .method,.fiw .team{grid-template-columns:1fr 1fr}
  .fiw .method li+li{padding-left:0}.fiw .method li:nth-child(even){padding-left:16px}
@@ -78,14 +77,15 @@
 <article class="fiw">
 
 <header class="hero">
+  <img class="hero-banner" src="https://cdn.jsdelivr.net/gh/LinzhiW/site-assets@6a8fe45225d8ec1e73318d817edfe9c2b09fc717/feeling-invisible/banner.webp" alt="Feeling the Invisible cover: an NPC sits on a bench in the VR game beside a sign that reads Need Help" width="2160" height="721">
   <div class="hero-text">
-    <div class="hero-name">Feeling Invisible</div>
     <div class="hero-line">A VRChat game where characters built from real interviews tell their own stories of homelessness.</div>
     <p>Three NPCs (non-player characters) are based on people we interviewed on the street. A large language model lets players talk with them freely, instead of following a script.</p>
+    <div class="hero-foot">
     <div class="facts"><span class="pub">ACM GoodIT 2025</span><span>Chinese CHI 2024 Art Exhibition</span><span>Co-first author</span><span>City University of Hong Kong, May – Sept 2024</span></div>
     <p class="paper">Paper: <a href="https://doi.org/10.1145/3748699.3749822" target="_blank" rel="noopener">Designing for the Invisible: Raising Awareness for the Experience of the Homeless in an LLM-based Serious Game</a></p>
+    </div>
   </div>
-  <div class="hero-img" role="img" aria-label="An NPC sitting on a bench in the VR game, beside a sign that reads Need Help"></div>
 </header>
 
 <section class="sec">
